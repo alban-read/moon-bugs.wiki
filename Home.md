@@ -1,6 +1,4 @@
-**Welcome to the moon-bugs wiki!**
-
-This is where I will outline the plan for the moon-bugs app.
+This is where I outline my plan for the moon-bugs app.
 
 I plan to write a game of moon bugs to relax and unwind after work.
 
