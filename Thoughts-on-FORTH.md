@@ -42,7 +42,7 @@ All public FORTH newsgroups and online forums are best avoided due to the chroni
 
 ## Conformance of a system designed by and for non-conformists
 
-Many FORTH systems attempt to satisfy ANS standards; while typically providing many more functions.
+Many FORTH systems attempt to satisfy ANS standards; while usually providing many more functions.
 
 It still seems that many very useful (even essential) common words that you really need; are not present in the standard; and not consistent across implementations.
  
@@ -60,12 +60,12 @@ This level of extensibility allows for the definition of new domain specific lan
 
 It is also possible to regard FORTH as just a nice standard library of useful functions.
 This was especially useful on smaller micros back when the computers had very limited instruction sets 
-and typically didn't even know how to divide two numbers.
+and didn't even know how to divide two numbers.
 
 
 ### Single threaded
 
-FORTH is typically single threaded; the FORTH dictionary contains a great deal of mutable global state.
+FORTH is usually single threaded; the FORTH dictionary contains a great deal of mutable global state.
 
 Even so FORTH is well able to support cooperative multi-tasking by switching contexts only at safe points; this 
 has been used both for background tasks and interactive time sharing where each user has their own set of user variables.
@@ -81,7 +81,7 @@ None the less FORTH is not a great match for modern multi-core systems; since it
 
 Is not like a Python etc Dictionary.
 
-FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in a big global list called the dictionary; functions are called words in the dictionary.
+FORTH functions/procedures/literals/variables/constants (everything) are stored by name in a big global list called the dictionary; functions are called words in the dictionary.
 
 The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
 
@@ -195,7 +195,7 @@ You can define your own new types of words; and the create instances of them.
 
 ###  FORTH as an assembler 
 
-FORTH typically includes an assembler; which allows you to write code words; without entering hex digits.
+FORTH normally includes an assembler; which allows you to write code words; without entering hex digits.
 
 FORTH assemblers include machine instructions; and also FORTH-like control flow constructs; which are best described as very weird.
 
@@ -205,7 +205,9 @@ It surprises me that we don't see assemblers packaged inside and driven by a gen
 FORTH assemblers are often implemented with very non-standard back to front syntax; but this is not necessary; and does not seem useful.
 
 Many FORTH implementations do have an assembler that somewhat resembles standard vendor assembly syntax.
-None the less they are not standard; and they are typically not especially well documented; and two FORTHS for the same processor are not typically very compatible with each other.
+None the less they are not standard; and they are often not well documented.
+
+Thanks to the simple and strange assemblers; even two FORTHS for the same processor are not often very compatible with each other.
 
 All the code words follow the same universal calling convention; the word takes values from the stack; loads them into 
 machine registers; performs any operations; and places the results back on the stack.
@@ -224,7 +226,7 @@ In general functions in FORTH are very small; and very widely reused; which is g
 
 ### FORTH Performance
 
-This is interesting; there are typically two interpreters in FORTH; and a compiler.
+This is interesting; there are normally two interpreters in FORTH; and a compiler.
 
 There is the outer interpreter that takes in text from a file; or from a console; and either executes it; 
 or compiles it into new words.
