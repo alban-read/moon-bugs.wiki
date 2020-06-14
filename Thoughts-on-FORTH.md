@@ -29,7 +29,7 @@ The online FORTH community if it can be described as one; is a strange and toxic
 of highly astute professionals; commercial business people who sell niche embedded systems products; 
 skilled language creators; amateur enthusiasts; and infuriating trolls with very severe mental health issues.
 
-Suspiciously few people discuss the great apps they have written in FORTH in the last two or three decades.
+Suspiciously few people discuss the great apps they have written in FORTH.
 
 Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  (They seem to *think* they are as good as rust or Haskell programmers.)
 I believe is possible to like and enjoy FORTH while not getting all stuck up about it.
@@ -148,8 +148,10 @@ FORTH assemblers include machine instructions; and also FORTH-like control flow 
 Naturally FORTH is a very powerful extendable Macro-Assembler; the entire language is available when assembling code.
 It surprises me that we don't see assemblers packaged inside and driven by a general purpose interpreter more often. 
 
-FORTH assemblers are often implemented with very non-standard back to front syntax; but this is not necessary.
+FORTH assemblers are often implemented with very non-standard back to front syntax; but this is not necessary; and does not seem useful.
+
 Many FORTH implementations do have an assembler that somewhat resembles standard vendor assembly syntax.
+None the less they are not standard; and they are typically not especially well documented; and two FORTHS for the same processor are not typically very compatible with each other.
 
 All the code words follow the same universal calling convention; the word takes values from the stack; loads them into 
 machine registers; performs any operations; and places the results back on the stack.
@@ -175,7 +177,7 @@ or compiles it into new words.
 This `outer interpreter` is reasonably quick for something handling text; as the FORTH syntax is so simple.
 The compiler in FORTH is also typically very simple; which means that compilation is also very fast.
 So working in a FORTH console session; feels very responsive; even on slow systems. 
-(There is not that Julia-pause while LLVM runs for a minute every time you enter a new function.)
+(There is not that Julia-Pause while LLVM runs for a minute every time you enter a new function.)
 
 There is conceptually (and often in reality) a second inner interpreter; that `runs` the compiled words.
 
