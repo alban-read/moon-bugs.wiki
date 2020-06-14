@@ -198,6 +198,8 @@ in-space?          fence             >forget-extra     >pre-user ...
 ```
 Those were some words from the dictionary.
 
+### What are FORTH words?
+
 Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
 
 The first element in the words list; can be regarded as the pointer to the words class; that governs its behaviour.
