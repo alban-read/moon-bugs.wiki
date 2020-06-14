@@ -320,7 +320,7 @@ In WF32 the logic for optimising power of 2 multiplications is here :-
     >r asm[ imul eax eax r> a;]
     ;
 ```
-It is readable; if the user tries ```  2 * ``` it is recognised as the word ```2*``` which does an add.
+It is readable; if the user tries ```  2 * ``` it is recognised as the single code word ``` 2* ``` which does an add.
 
 2* is a common word defined here as an add (eax holds the top of stack):-
 
@@ -330,12 +330,12 @@ code 2*         ( n1 -- n2 ) \ multiply n1 by two
       add     eax eax
       next; inline
 ```	  
-In a non-optimised FORTH to get the benefit of 2* the user needs to be explicit about typing in '2*'
+In a non-optimised FORTH to get the benefit of ``` 2*  ``` the user needs to be explicit about typing in  ```  2*  ``` 
 In fact this is normal behaviour for FORTH users.
 
-With the in-liner working the 2* word would be included; and work correctly as an add.
+With the in-liner working the  ```  2*  ```  code word would be included in the new word; and work correctly as an add.
 
-With the optimiser logic here; typing ```2 *``` will cause also cause the ```2*```` word to be used.
+With the optimiser logic here; typing ``` 2 * ``` will cause also cause the ``` 2* ```` word to be used.
 
 Even better there is general logic for 4,8.. to generate shifts; meaning we have no desire to define 4*, 8*, 16* .. as words.
 
