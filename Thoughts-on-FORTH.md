@@ -196,13 +196,54 @@ save-search-order  save-marking-info                   get-marking-info  (forget
 trim-winlibs       trim-chains       full-trim         trim?             sys-trim?         (sys-trim?)
 in-space?          fence             >forget-extra     >pre-user ...
 ```
-
+Those were some words from the dictionary.
 
 Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
 
 The first element in the words list; can be regarded as the pointer to the words class; that governs its behaviour.
 
 For example some words are variables; some are constants; some are high level procedure definitions and some are low level code.
+
+I will show you a global variable.
+
+```FORTH
+variable user-name 256 allot
+```
+A variable called user-name is created in the dictionary with 256 bytes of storage.
+
+We can place a string value into the variable.
+
+```FORTH
+s" Alban Read" user-name place  ok
+```
+
+If we de-compile the word with see; we can see it is a variable class word (DOVAR)
+
+```FORTH
+see user-name
+variable user-name  
+\ user-name is defined in (console)
+\ ' (comp-cons) compiled
+\ code=$41C060 len=10 type=146
+mov     ecx $804FEC                        
+jmp     ' dovar                          
+```
+When we type user-name it runs its class DOVAR that returns its own address.
+e.g.
+```FORTH
+user-name  ok[1]
+. 8409068  ok
+```
+That was a lot of detail.
+You can just use the variable like so.
+
+```FORTH
+user-name count type Alban Read ok
+s" - is bored of writing notes." user-name +place  ok
+user-name count type Alban Read- is bored of writing notes. ok
+```
+
+
 
 You can define your own new types of words; and the create instances of them.
 
