@@ -110,23 +110,24 @@ The data or parameter stack is a stack of fixed size memory cells.
 The parameter stack has no clue what is pushed onto it; other than each item is a certain length (32 bits perhaps.)
 
 If you want to add 7 to the letter A you can do that.
-
+```FORTH
 char A 7 + emit
 =>H ok
+```
 
 Not because FORTH knows what it is doing; FORTH assumes that you know.
 Literally you are just adding 7 to 65; the point is; it is up to you to track what you leave on the stack.
 
 
 If you want to push an address onto the parameter stack and then run it; just go for it.
-
+```FORTH
 ' .time  ok[1]
 .s [1] 4265509  ok[1]
 execute 15:31:18 ok
-
+```
 We took the address of .time (which displays the time.) and left it on the parameter stack.
 
-Then we juust ran it.
+Then we just ran it.
 
 Execute took a number off the data stack; and called it.
 
@@ -197,9 +198,9 @@ are run at full CPU speed; and then return again to the FORTH interpreter.
 This method of interpretation is actually fast; the interpreter is very simple; uses few instructions; and executes very quickly.
 
 By very few instructions :-
-
+```FORTH
 	ldr pc, [ ip ], # 4
-
+```
 
 Other interpreted languages often either work just on the program text; or they compile code to some special byte code format; 
 and interpret that using some kind of giant switch statement which is slower and more complicated than threaded code.
@@ -258,22 +259,22 @@ You want the compiler to recognise that constants do not always need to be pushe
 used in instructions directly.
 
 You do not want '4 * .' to be compiled as  :- 
-
+```FORTH
 imul    eax eax $4                    
 jmp     ' .                            
 ret                                        
-
+```
 You want the compiler to notice this can be optimised and do this :-
-
+```FORTH
 shl     eax $2                         
 jmp     ' .                             
 ret                                
-
+```
 There is no limit on potential compiler sophistication; all the usual optimisations can be applied if the compiler is smart enough.
 
 In WF32 the logic for optimising power of 2 multiplications is here :-
 
-
+```FORTH
 : imul-immed ( n )
     dup -1 = if postpone negate drop exit then
     dup 0= if mov-immed exit then
@@ -284,16 +285,16 @@ In WF32 the logic for optimising power of 2 multiplications is here :-
     then
     >r asm[ imul eax eax r> a;]
     ;
-
+```
 It is readable; if the user tries ' 2 * ' it is recognised as the word 2* which does an add.
 
 2* is a common word defined here as an add (eax is TOS):-
-
+```FORTH
 code 2*         ( n1 -- n2 ) \ multiply n1 by two
     1 1 in/out
       add     eax eax
       next; inline
-	  
+```	  
 In a non-optimised FORTH to get the benefit of 2* the user needs to be eplicit about typing in '2*'
 In fact this is normal behaviour for FORTH users.
 
@@ -307,7 +308,7 @@ For 3 or 5 times; the general slower case of imul would be used.
 
 If we felt a deep need to accelerate * 3 and * 5 or other cases in code we could define these in assembler as:-
 
-
+```FORTH
 code 3*         ( n1 -- n2 ) \ multiply n1 by three
     1 1 in/out
       lea     eax dword { eax eax *2 }
@@ -317,11 +318,11 @@ code 5*         ( n1 -- n2 ) \ multiply n1 by five
     1 1 in/out
       lea     eax dword { eax eax *4 }
       next; inline
-
+```
 We have implemented some efficient INTEL ways of multiplying by three and five; and better still we can add them now to the 
 compilers list of things to check.
 
-
+```FORTH
 : imul-immed ( n )
     dup -1 = if postpone negate drop exit then
     dup 0= if mov-immed exit then
@@ -334,18 +335,18 @@ compilers list of things to check.
     then
     >r asm[ imul eax eax r> a;]
     ;
-
+```
 From now on we pick up on any multiplications by 3 or 5 and optimize them.
 
 We could define 10* as 
-
+```FORTH
 : 10* 2* 5* ;
-
+```
 and see the satisfying  results :-
- 
+```FORTH 
  add     eax eax                         
  lea     eax dword { eax eax *4 }       
-
+```
 The same logic is not used to replace division with shifts.
 
 shifts are not equivalent to division for signed numbers; the behaviour is different.
