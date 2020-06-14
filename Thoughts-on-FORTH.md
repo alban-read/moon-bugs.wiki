@@ -53,6 +53,7 @@ instead of actually writing any applications using it.
 
 Writing an application does involve extending FORTH with new words that just become part of the new system.
 FORTH is extensible; new structures; new control flow; object oriented systems; expert systems etc can, and have been added to it.
+
 This level of extensibility allows for the definition of new domain specific languages.
 
 It is also possible to regard FORTH as just a nice standard library of useful functions.
@@ -62,6 +63,7 @@ and typically didn't even know how to divide two numbers.
 FORTH is typically single threaded; the FORTH dictionary contains a great deal of mutable global state.
 Even so FORTH is well able to support cooperative multi-tasking by switching contexts only at safe points; this 
 has been used both for background tasks and interactive time sharing where each user has their own set of user variables.
+
 Twenty or thirty years ago; this was quite useful; when time-sharing was more in vogue; 
 and the average system was less powerful than a modern watch.
 
@@ -71,19 +73,29 @@ FORTH functions/procedures/literals/variables/constants (everything) are typical
 dictionary and called words.
 
 The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
+
 It is not recycled; compacted; garbage collected or in any sense at all, dynamic.
+
+If you define a word; you can redefine a new copy of it later in time; and later in the dictionary.
+The original word continues to work; and be referenced by all earlier words.
+
+All later words will use your new word.
+
+This is deliberate.
 
 For dynamic allocations; that last for the duration of your word; you can use some scratch space at the end of the dictionary.
 
 This is especially useful for string manipulation; FORTH is not, by the way; my first choice for text processing.
 
 To execute any words you can just type them in as commands into the console.
+
 FORTH words take values off an explicit stack and return values to that same stack.
 
 You could perform impressive feats of functional programming with FORTH words as they can be written with no side effects 
 other than performing a function that transforms the stack.  
+
 The FORTH kernel is full of words that work exactly like that.
-FORTH words are also very easy to test.
+FORTH words for this reason are also very easy to test.
 
 
 It is possible (and tempting) to also use global variables defined in the dictionary.
@@ -112,15 +124,18 @@ The data or parameter stack is a stack of fixed size memory cells.
 The parameter stack has no clue what is pushed onto it; other than each item is a certain length (32 bits perhaps.)
 
 If you want to add 7 to the letter A you can do that.
+
 ```FORTH
 char A 7 + emit
 =>H ok
 ```
 
 Not because FORTH knows what it is doing; FORTH assumes that you know.
-Literally you are just adding 7 to 65; the point is; it is up to you to track what you leave on the stack.
+
+Literally you are just adding 7 to 65; the point is; it _is up to you_ to track what you leave on the stack.
 
 If you want to push an address onto the parameter stack and then run it; just go for it.
+
 ```FORTH
 ' .time  ok[1]
 .s [1] 4265509  ok[1]
@@ -137,12 +152,18 @@ Lets not even get into fiddling with the return stack; which you can also freely
 FORTH words; are composed either of data, of lists of other FORTH words; or of assembly language or machine code definitions.
 
 Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
+
 The first element in the words list; can be regarded as the pointer to the words class; that governs its behaviour.
+
 For example some words are variables; some are constants; some are high level procedure definitions and some are low level code.
+
+You can define your own new types of words; and the create instances of them.
+
 
 **FORTH as an assembler**
 
-FORTH typically includes an assembler; which allows you to write code words.
+FORTH typically includes an assembler; which allows you to write code words; without entering hex digits.
+
 FORTH assemblers include machine instructions; and also FORTH-like control flow constructs; which are best described as very weird.
 
 Naturally FORTH is a very powerful extendable Macro-Assembler; the entire language is available when assembling code.
@@ -187,38 +208,46 @@ A FORTH compiled word must contain at least some literal (immediate) data; and t
 In some execution models high level words are nothing but list of addresses; and some literal data.
 This is very nice; as you can de-compile them back to FORTH; and analyse them etc.
 
-The inner interpreter threads it way through the addresses; calling them in turn; at some point reaching a word that is code; 
-which it has the processor jump to; the code words are executed by the actual processor.
+The inner interpreter threads it way through the addresses; calling them in turn; at some point reaching a word that is code; which it has the processor jump to; the code words are executed by the actual processor.
+
 The inner interpreter and associated code words are creating a virtual machine that understands how to execute FORTH.
-There are several ways of arranging the inner interpreter (4 common ones); there are great discussions and diagrams online. 
+
+
+There are several common ways of arranging the inner interpreter (4 common ones); there are great discussions and diagrams online. 
+
+In general:-
 
 For every step; the interpreter looks up the address of the next word; looks up the execution address of that word, 
 then executes it; and for high level words; what is executed is essentially the equivalent of a sub routine call instruction.
  
-In between following pointers simulating the subroutine call return stack; and simulating branches; some actual code words that do real work; 
-are run at full CPU speed; and then return again to the FORTH interpreter.
+In between following pointers simulating the subroutine call return stack; and simulating branches; some actual code words run that do real work.
+These code words run at full CPU speed; and then return again to the FORTH interpreter.
 
 This method of interpretation is actually fast; the interpreter is very simple; uses few instructions; and executes very quickly.
 
 By very few instructions :-
+
 ```FORTH
 	ldr pc, [ ip ], # 4
 ```
 
-Other interpreted languages often either work just on the program text; or they compile code to some special byte code format; 
-and interpret that using some kind of giant switch statement which is slower and more complicated than threaded code.
-To make that fast; all you need to do is hire a team of experts; and have them spend a decade writing a JIT.
+Other interpreted languages often either work just on the program text; or they compile code to some special byte code format; and interpret the token codes using some kind of giant switch statement.
+That is slower and more complicated than threaded code.
 
+To make that fast; all you need to do is hire a team of experts; and have them spend a decade writing an interpreter very carefully; and writing a JIT that converts the byte codes to machine code on the fly.
+This is the mainstream approach.
 
 In FORTH some words know to do something at compile time;  these immediate or compile-time words run code while a new word is being compiled.
 These include words like IF; that will compile in the necessary test and branch data.
 
-Often in FORTH many of the words in the dictionary are implemented as code words even ones that could be quite reasonably written in FORTH.
+Often in FORTH many of the words in the dictionary are implemented as code words in assembly language even ones that could be quite reasonably written in FORTH.
 
-This also makes FORTH seem faster; in essence you are actually running hand written assembler from the kernel under your own code.
+The lack of FORTH in FORTH systems; really contributes to a lack of portability.
 
+This frequent use of code words; also makes FORTH seem faster; in essence you are actually running hand written assembler from the kernel under your own code.
 
 Any large program is full of function calls.
+
 The function call overhead of FORTH (thanks to the simple way the stack is used) is very low compared 
 to other high level languages again making it feel faster.
 
@@ -238,6 +267,7 @@ The simplest FORTH compiler; compiles words from text into a series of addresses
 This results in the processor jumping to a series of addresses under the direction of the inner interpreter.
  
 It is possible for some compilers to create words that are composed out of directly executable call or jump instructions instead.
+
 In this case the high level words; are not lists of addresses; they are machine code that is full of call or jump
 instructions to the lower level code words.
 
@@ -249,7 +279,9 @@ into a subroutine threaded code word.
 Think of this as converting high level words; to very badly written code words; using the compiler.
 
 The next optimisation after this is in-lining; rather than calling all these tiny functions; the compiler includes their code in the new word.
+
 Again you could do this by hand; look at the code in each word you are using; and copy it to your new code word.
+
 In-lining by itself; can significantly speed code up; but if you did this manually you would notice that the code was stupidly redundant.
 
 Simply in-lining; creates a lot of redundant and inefficient instructions; and it is useful for the compiler to optimise the code.
