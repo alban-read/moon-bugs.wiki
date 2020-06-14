@@ -514,12 +514,16 @@ The heyday of FORTH was probably back when FIG were printing listings that you c
 FPC was also very nice on DOS systems; and Win32Forth had a good run on Windows.
 
 These days it is hard to safely run Forth on Windows due to A/V heuristics churning out false positives.
-The anti-malware AIs assume self modifying software that only one user has downloaded in the last year; must be a novel new virus.
+
+The anti-malware AIs assume self modifying software that only one user has ever downloaded in the last year; must be a novel new virus.
+
 I presently use WF32 on Windows; and !WimpForth on RISCOS.
 
 Both of these FORTHS were inspired by Win32Forth.
-RISOS is a micro-computer OS; and FORTH feels more natural there.
-WF32 seems fast and nicely thought out.
+
+RISCOS is a micro-computer OS; and FORTH feels more natural there.
+
+Although on Windows WF32 seems fast and nicely thought out.
  
 **Commercial FORTHS**
 
