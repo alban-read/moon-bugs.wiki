@@ -31,7 +31,10 @@ skilled language creators; amateur enthusiasts; and infuriating trolls with very
 
 Suspiciously few people discuss the great apps they have written in FORTH.
 
-Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  (They seem to *think* they are as good as rust or Haskell programmers.)
+Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  
+
+(They seem to *think* they are as good as rust or Haskell programmers.)
+
 I believe is possible to like and enjoy FORTH while not getting all stuck up about it.
 
 All public FORTH newsgroups and online forums are best avoided due to the chronic troll infestation.
