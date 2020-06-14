@@ -533,14 +533,15 @@ None the less commercial types do sell compilers; I am just not their target aud
 
 FORTHS can run on bare metal; I tend to run them on another operating system; for convenience.
 
-This does create an internal contradiction; running something simple fast and light; on top of . ~~a giant pile of bloated over-engineered bug ridden garbage ~~ conventional 21st century operating system.
+This does create an internal contradiction; running something simple fast and light; on top of `a giant pile of bloated over-engineered bug ridden garbage` that is our conventional 21st century operating system.
+
 There are clearly lighter distributions of Linux; and Haiku might be nice to try one day.
 
-I typically just `suffer the windows malaise` because suffering makes us stronger.
- 
-I also use RISCOS which feels more natural with FORTH; but I don't suggest this is necessary.
+I typically just `suffer the windows malaise` because suffering makes us stronger; and I need to control the lights on the fans on my PC.
 
-FORTH is part of a larger family of languages; which include FORTH, postscript, Factor, and possibly some others.
+I also use RISCOS which feels more natural with FORTH; I don't suggest this is necessary.
+
+FORTH is part of a larger family of languages; which include postscript, Factor, and possibly some others.
 
 
 
