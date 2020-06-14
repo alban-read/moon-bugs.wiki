@@ -292,7 +292,7 @@ The following examples are from WF32 a very nice FORTH for windows; that I happe
 You want the compiler to recognise that constants do not always need to be pushed onto the stack; or moved into a register; but can be 
 used in instructions directly.
 
-You do not want ```FORTH'4 * .'``` to be compiled as  :- 
+You do not want ``` 4 * .``` to be compiled as  :- 
 ```FORTH
 imul    eax eax $4                    
 jmp     ' .                            
@@ -320,7 +320,7 @@ In WF32 the logic for optimising power of 2 multiplications is here :-
     >r asm[ imul eax eax r> a;]
     ;
 ```
-It is readable; if the user tries ```FORTH  2 * ``` it is recognised as the word ```FORTH 2*``` which does an add.
+It is readable; if the user tries ```  2 * ``` it is recognised as the word ```2*``` which does an add.
 
 2* is a common word defined here as an add (eax holds the top of stack):-
 
@@ -335,7 +335,7 @@ In fact this is normal behaviour for FORTH users.
 
 With the in-liner working the 2* word would be included; and work correctly as an add.
 
-With the optimiser logic here; typing ```FORTH 2 *``` will cause also cause the ```FORTH 2*```` word to be used.
+With the optimiser logic here; typing ```2 *``` will cause also cause the ```2*```` word to be used.
 
 Even better there is general logic for 4,8.. to generate shifts; meaning we have no desire to define 4*, 8*, 16* .. as words.
 
@@ -371,7 +371,7 @@ compilers list of things to check.
     >r asm[ imul eax eax r> a;]
     ;
 ```
-From now on we pick up on any multiplications by 3 or 5 and optimize them.
+From now on we pick up on any multiplications by 3 or 5 and optimise them.
 
 We could define 10* as 
 ```FORTH
