@@ -67,34 +67,33 @@ None the less FORTH is not a great match for modern multi-core systems; since it
 FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in the big global 
 dictionary and called words.
 
-The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words
- at the top; back to some previous point.
+The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
 It is not recycled; compacted; garbage collected or in any sense at all, dynamic.
 
 For dynamic allocations; that last for the duration of your word; you can use some scratch space at the end of the dictionary.
-This is especially useful for string manipulation; FORTH is not, by the way; my first choice for text processing.
 
+This is especially useful for string manipulation; FORTH is not, by the way; my first choice for text processing.
 
 To execute any words you can just type them in as commands into the console.
 FORTH words take values off an explicit stack and return values to that same stack.
 
-You could perform feats of functional programming with FORTH words as they can be written with no side effects 
+You could perform impressive feats of functional programming with FORTH words as they can be written with no side effects 
 other than performing a function that transforms the stack.  
 The FORTH kernel is full of words that work exactly like that.
 FORTH words are also very easy to test.
 
 
 It is possible (and tempting) to also use global variables defined in the dictionary.
-LOCAL variables are available if necessary; if you do use them; you are creating stack allocations just like C; 
+
+LOCAL variables are also available if necessary; if you do use them; you are creating stack allocations just like C; 
 surely you should be writing a lot of smaller, more understandable words instead.
 
-True HEAP allocation is available also; either using the operating system; or rolling your own.
-
-You can even have a garbage collected heap; you just need to implement it entirely yourself.
-
+True HEAP allocation is available also; either using the operating system memory allocations; or rolling your own heap.
+You can even have a garbage collected heap; you just need to implement it entirely yourself from scratch.
 
 The FORTH outer interpreter (console) is very simple; you provide any arguments needed to a word by entering them
  first on the command line.
+
 So to test if 3 plus 4 is still 7; the following phrase is used.
 
 ```FORTH
@@ -102,7 +101,7 @@ So to test if 3 plus 4 is still 7; the following phrase is used.
 =>7 ok
 ```
 
-Which will return 7 to the console.
+Which should return 7 to the console.
 
 The FORTH interpreter is great at recognising things that are not words; and pushing them onto the parameter stack.
 
@@ -118,7 +117,6 @@ char A 7 + emit
 Not because FORTH knows what it is doing; FORTH assumes that you know.
 Literally you are just adding 7 to 65; the point is; it is up to you to track what you leave on the stack.
 
-
 If you want to push an address onto the parameter stack and then run it; just go for it.
 ```FORTH
 ' .time  ok[1]
@@ -132,7 +130,6 @@ Then we just ran it.
 Execute took a number off the data stack; and called it.
 
 Lets not even get into fiddling with the return stack; which you can also freely do.
-
 
 FORTH words; are composed either of data, of lists of other FORTH words; or of assembly language or machine code definitions.
 
@@ -375,51 +372,44 @@ Most available open source free FORTHS use a lot of assembler; reflecting a more
 **Open Source FORTHS**
 
 There are a number of nice well written open source FORTH systems.
+
 You just want to avoid the toy ones; FORTH is like LISP in that it is easy to implement at the surface toy level,
  and rather harder to implement in any real depth.
 
-The heyday of FORTH was probably back when FIG were printing listings that you could type in with a hex editor; patch up; and get 
-your Z80 or 6502 to run something better than **BASIC**.
-I seem to remember Forth 83 being nice.
+The heyday of FORTH was probably back when FIG were printing listings that you could type in with a hex editor; patch up; and get your Z80 or 6502 to run something better than **BASIC**.  I seem to remember Forth 83 being nice.
 
 FPC was also very nice on DOS systems; and Win32Forth had a good run on Windows.
+
 These days it is hard to safely run Forth on Windows due to A/V heuristics churning out false positives.
 The anti-malware AIs assume self modifying software that only one user has downloaded in the last year; must be a novel new virus.
+I presently use WF32 on Windows; and !WimpForth on RISCOS.
 
-I presently use WF32 on Windows; and !WimpForth on RISCOS; a local operating system that understands colour has a u in it.
-
-Both of these FORTHS were at least inspired by Win32Forth; RISOS is a micro-computer OS; and FORTH feels more natural there.
-
+Both of these FORTHS were inspired by Win32Forth.
+RISOS is a micro-computer OS; and FORTH feels more natural there.
 WF32 seems fast and nicely thought out.
  
-
 **Commercial FORTHS**
 
-I have purchased a couple of commercial FORTHS over the decades (and there are not many out there).
-Overall I still prefer using the open source ones; even if they are currently slower.
-The commercial versions were less impressive than I had hoped they might be.
-I also can not justify the cost of subscribing to software which evolves at such a glacially slow pace.
-
-It is hard to understand how there is a viable market for commercial FORTH on the desktop at all.
-I suspect there are a few key industrial or military customers that keep the few FORTH businesses ticking over.
+It is hard to understand how there is even a viable market for commercial FORTH on the desktop at all.
+I suspect there are a few key industrial military complex customers that keep the few FORTH businesses ticking over.
 Even if true; I would have assumed the revenue would have come from support rather than selling compilers.
-
-Anti-Virus software also hates and despises the commercial FORTHs.
-
-
+None the less commercial types do sell compilers; I am just not their target audience; although curiosity drove me to purchase one or two just to see if they were really awesome or not. 
+ 
 
 **Hosted FORTH**
 
-FORTHS can run on bare metal; but I tend to run them on another operating system; for convenience.
+FORTHS can run on bare metal; I tend to run them on another operating system; for convenience.
 
-This does create an internal contradiction; running something simple fast and light; on top of a giant pile of bloated over-engineered bug ridden garbage.
-There are clearly lighter distributions of Linux; and Haiku might be nice one day; I typically just `suffer the windows malaise`. 
+This does create an internal contradiction; running something simple fast and light; on top of . ~~a giant pile of bloated over-engineered bug ridden garbage ~~ conventional 21st century operating system.
+There are clearly lighter distributions of Linux; and Haiku might be nice to try one day.
+
+I typically just `suffer the windows malaise` because suffering makes us stronger.
+ 
 I also use RISCOS which feels more natural with FORTH; but I don't suggest this is necessary.
-
 
 FORTH is part of a larger family of languages; which include FORTH, postscript, Factor, and possibly some others.
 
-Factor seems to be the most advanced.
+
 
 
 
