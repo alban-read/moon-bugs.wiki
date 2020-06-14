@@ -107,23 +107,31 @@ This is especially useful for string manipulation; FORTH is not, by the way; my 
 
 To execute any words you can just type them in as commands into the console.
 
-FORTH words take values off an explicit stack and return values to that same stack.
+FORTH words take values off an explicit parameter stack and return values to that same stack.
 
 You could perform impressive feats of functional programming with FORTH words as they can be written with no side effects 
 other than performing a function that transforms the stack.  
 
 The FORTH kernel is full of words that work exactly like that.
+
 FORTH words for this reason are also very easy to test.
+
+FORTH words should be re-entrant; not reliant on anything beyond the stack for input.
+
 
 ### Global and Local
 
 It is possible (and tempting) to also use global variables defined in the dictionary.
 
-LOCAL variables are also available if necessary; if you do use them; you are creating stack allocations just like C; 
-surely you should be writing a lot of smaller, more understandable words instead.
+LOCAL variables (that last for the duration of a word) are also available if necessary.
+If you do use LOCALS; you are creating stack allocated variables just like C etc.
+ 
+Surely you should be writing a lot of smaller, more understandable words instead.
 
 True HEAP allocation is available also; either using the operating system memory allocations; or rolling your own heap.
+
 You can even have a garbage collected heap; you just need to implement it entirely yourself from scratch.
+
 
 **FORTH Interaction**
 
