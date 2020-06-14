@@ -71,7 +71,7 @@ Even so FORTH is well able to support cooperative multi-tasking by switching con
 has been used both for background tasks and interactive time sharing where each user has their own set of user variables.
 
 Twenty or thirty years ago; this was quite useful; when time-sharing was more in vogue; 
-and the average system was less powerful than a modern watch.
+and the average system was less powerful than a modern wrist watch.
 
 None the less FORTH is not a great match for modern multi-core systems; since it is very likely to use only one core.
 
@@ -95,7 +95,7 @@ All later words will use your new word.
 
 This is deliberate.
 
-The Dictionary is not sorted; FORTH searches it.
+The Dictionary is not sorted; FORTH just brutally searches it.
 
 This can still be reasonably fast as the Dictionary can be split into N lists; based on for example the length of a word.
 
