@@ -247,7 +247,7 @@ user-name count type Alban Read- is bored of writing notes. ok
 
 
 
-You can define your own new types of words; and the create instances of them.
+You can define your own new types of words; and then create instances of them with words like variable; which is a word building word.
 
 
 ###  FORTH as an assembler 
