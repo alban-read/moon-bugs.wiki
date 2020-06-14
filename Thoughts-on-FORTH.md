@@ -320,9 +320,9 @@ In WF32 the logic for optimising power of 2 multiplications is here :-
     >r asm[ imul eax eax r> a;]
     ;
 ```
-It is readable; if the user tries ```  2 * ``` it is recognised as the single code word ``` 2* ``` which does an add.
+It is readable; if the user tries ```  2 * ``` it is recognised as equivalent to the single code word ``` 2* ``` which does an add; and that is compiled instead.
 
-2* is a common word defined here as an add (eax holds the top of stack):-
+``` 2*  ``` is a common word defined here as an add (eax holds the top of stack):-
 
 ```FORTH
 code 2*         ( n1 -- n2 ) \ multiply n1 by two
@@ -341,7 +341,7 @@ Even better there is general logic for 4,8.. to generate shifts; meaning we have
 
 For 3 or 5 times; the general slower case of imul would be used.
 
-If we felt a deep need to accelerate * 3 and * 5 or other cases in code we could define these in assembler as:-
+If we felt a deep need to accelerate ``` * 3 ``` and ``` * 5 ``` or other cases in code we could also define these in assembler as:-
 
 ```FORTH
 code 3*         ( n1 -- n2 ) \ multiply n1 by three
@@ -354,8 +354,7 @@ code 5*         ( n1 -- n2 ) \ multiply n1 by five
       lea     eax dword { eax eax *4 }
       next; inline
 ```
-We have implemented some efficient INTEL ways of multiplying by three and five; and better still we can add them now to the 
-compilers list of things to check.
+Now we have implemented some efficient INTEL ways of multiplying by three and five; and better still we can add them now to the compilers list of things to check.
 
 ```FORTH
 : imul-immed ( n )
@@ -386,9 +385,10 @@ The same logic is not used to replace division with shifts.
 
 shifts are not equivalent to division for signed numbers; the behaviour is different.
  
-If you use '2/' you are expected to understand it is not the same as '2 /'.
+If you use ``` 2/ ``` you are expected to understand it is not equivalent to ``` 2 / ``` in all cases.
 
 See shift considered harmful. 
+
 https://apps.dtic.mil/dtic/tr/fulltext/u2/a031883.pdf
 
  
