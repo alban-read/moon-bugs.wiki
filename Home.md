@@ -4,6 +4,9 @@ I plan to write a game of moon bugs to relax and unwind after work.
 
 I think to make this more entertaining I will start by writing the game in [FORTH](https://github.com/alban-read/moon-bugs/wiki/Thoughts-on-FORTH).
 
+I want it to run on my PC; and on my RISCOS system.
+
+
 # Moon Bugs concept 
 
 Based on a dimly recalled game from DOS; it is a similar game to Space Invaders or Galaxians; only better.
