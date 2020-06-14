@@ -42,11 +42,13 @@ All public FORTH newsgroups and online forums are best avoided due to the chroni
 
 ## Conformance of a system designed by and for non-conformists
 
-Many FORTH systems attempt to satisfy ANSI standards; while typically providing many more functions; 
-many very useful (even essential seeming) common non ANSI words that you really need; are typically not present 
-across implementations.
+Many FORTH systems attempt to satisfy ANS standards; while typically providing many more functions.
+
+It still seems that many very useful (even essential) common words that you really need; are not present in the standard; and not consistent across implementations.
  
 The standard is still useful.
+
+### The FORTH trap
 
 One trap for choosing FORTH to develop an application is that it is tempting to endlessly extend and re-invent FORTH 
 instead of actually writing any applications using it. 
@@ -60,7 +62,11 @@ It is also possible to regard FORTH as just a nice standard library of useful fu
 This was especially useful on smaller micros back when the computers had very limited instruction sets 
 and typically didn't even know how to divide two numbers.
 
+
+### Single threaded
+
 FORTH is typically single threaded; the FORTH dictionary contains a great deal of mutable global state.
+
 Even so FORTH is well able to support cooperative multi-tasking by switching contexts only at safe points; this 
 has been used both for background tasks and interactive time sharing where each user has their own set of user variables.
 
@@ -69,10 +75,12 @@ and the average system was less powerful than a modern watch.
 
 None the less FORTH is not a great match for modern multi-core systems; since it is very likely to use only one core.
 
-FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in the big global 
-dictionary and called words.
+
 
 ### The FORTH dictionary 
+
+FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in the big global 
+dictionary and called words.
 
 The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
 
