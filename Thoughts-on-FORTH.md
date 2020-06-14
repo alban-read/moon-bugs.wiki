@@ -240,9 +240,11 @@ That was a lot of detail.
 You can just use the variable like so.
 
 ```FORTH
-user-name count type Alban Read ok
+user-name count type 
+=>Alban Read ok
 s" - is bored of writing notes." user-name +place  ok
-user-name count type Alban Read- is bored of writing notes. ok
+user-name count type 
+=>Alban Read- is bored of writing notes. ok
 ```
 
 
