@@ -184,6 +184,20 @@ Lets not even get into fiddling with the return stack; which you can also freely
 
 FORTH words; are composed either of data, of lists of other FORTH words; or of assembly language or machine code definitions.
 
+```FORTH
+words
+---------- forth -------------------------------------------------------------------------------------------------------environment?       environment       (+to2!)           (to2!)            2value            2constant
+2variable          ls                dir               cmd               editfile          edit
+shell              exec-cmd-wait     exec-cmd          exec-process      words             with-address
+.constants         word              pocket            sort              quick             bsearch
+cstr-descend       cstr-ascend       cstr-compare      precedes          anew              possibly
+marker             mark              do-marker         restore-search-order                (restore-search-order)
+save-search-order  save-marking-info                   get-marking-info  (forget)          vtrim
+trim-winlibs       trim-chains       full-trim         trim?             sys-trim?         (sys-trim?)
+in-space?          fence             >forget-extra     >pre-user ...
+```
+
+
 Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
 
 The first element in the words list; can be regarded as the pointer to the words class; that governs its behaviour.
