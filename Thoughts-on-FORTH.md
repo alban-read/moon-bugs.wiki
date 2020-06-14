@@ -32,7 +32,7 @@ skilled language creators; amateur enthusiasts; and infuriating trolls with very
 Suspiciously few people discuss the great apps they have written in FORTH in the last two or three decades.
 
 Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  (They seem to *think* they are as good as rust or Haskell programmers.)
-It is possible to like and enjoy FORTH while not getting all stuck up about it.
+I believe is possible to like and enjoy FORTH while not getting all stuck up about it.
 
 All public FORTH newsgroups and online forums are best avoided due to the chronic troll infestation.
 
@@ -52,7 +52,7 @@ Writing an application does involve extending FORTH with new words that just bec
 FORTH is extensible; new structures; new control flow; object oriented systems; expert systems etc can, and have been added to it.
 This level of extensibility allows for the definition of new domain specific languages.
 
-It is also entirely possible to regard FORTH as just a nice standard library of useful functions.
+It is also possible to regard FORTH as just a nice standard library of useful functions.
 This was especially useful on smaller micros back when the computers had very limited instruction sets 
 and typically didn't even know how to divide two numbers.
 
