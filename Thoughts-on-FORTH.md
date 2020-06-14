@@ -79,21 +79,27 @@ None the less FORTH is not a great match for modern multi-core systems; since it
 
 ### The FORTH dictionary 
 
-FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in the big global 
-dictionary and called words.
+Is not like a Python etc Dictionary.
+
+FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in a big global list called the dictionary; functions are called words in the dictionary.
 
 The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
 
 It is not recycled; compacted; garbage collected or in any sense at all, dynamic.
 
 If you define a word; you can redefine a new copy of it later in time; and later in the dictionary.
+
 The original word continues to work; and be referenced by all earlier words.
 
 All later words will use your new word.
 
 This is deliberate.
 
-For dynamic allocations; that last for the duration of your word; you can use some scratch space at the end of the dictionary.
+The Dictionary is not sorted; FORTH searches it.
+
+This can still be reasonably fast as the Dictionary can be split into N lists; based on for example the length of a word.
+
+For dynamic allocations; that last for the duration of a word; you can use some scratch space at the end of the dictionary.
 
 This is especially useful for string manipulation; FORTH is not, by the way; my first choice for text processing.
 
