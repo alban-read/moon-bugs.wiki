@@ -424,23 +424,30 @@ See shift considered harmful.
 
 https://apps.dtic.mil/dtic/tr/fulltext/u2/a031883.pdf
 
- 
-That was an example of how much fun we can have just pointlessly messing around with FORTH, beware of that.
 
-It is probably an issue for a compiler that the functions are so small; it makes optimisation harder of the whole program.
+It is probably an issue for a FORTH compiler that the functions are so small; it makes optimisation harder of the whole program.
 
 The state of the art in C compilers; is in general way more advanced than the compiler in a typical FORTH system.
 
 The end result is that the C compiled code; will generally be faster than the FORTH code; complexity wins in the end.
 
-Most available open source free FORTH systems use a lot of assembler; reflecting a pragmatic and realistic lack of confidence in their compilers.
+Most available open source free FORTH systems use a lot of assembler; reflecting a pragmatic and realistic lack of confidence in their compilers. 
+
+Nothing stops anyone writing a conventional recursive descent compiler for FORTH; it just sort of misses the whole point.
 
 
-**Open Source FORTHS**
+### Avoid diversions
+
+That was an example of how much fun we can have just pointlessly messing around with FORTH, beware of that.
+
+That was all time spent ' not writing an application '.
+
+
+### Open Source FORTH
 
 There are a number of nice well written open source FORTH systems.
 
-You just want to avoid the toy ones; FORTH is like LISP in that it is easy to implement at the surface toy level,
+You just want to avoid all the toy ones; FORTH is like LISP in that it is easy to implement at the surface toy level,
  and rather harder to implement in any real depth.
 
 The heyday of FORTH was probably back when FIG were printing listings that you could type in with a hex editor; patch up; and get your Z80 or 6502 to run something better than **BASIC**.  I seem to remember Forth 83 being nice.
