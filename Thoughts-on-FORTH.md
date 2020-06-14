@@ -1,24 +1,25 @@
 ## My opinionated FORTH thoughts
 
-FORTH is wonderfully simple; it is what happens when someone brilliant thinks up original ways to solve problems on computers by throwing conventional wisdom and the current state of the art; straight out of the window into the car park three floors below.
+**FORTH is wonderfully simple.**
 
-Although those were different, simpler times; the state of software over-complexity is far worse now.
+FORTH is what happens when someone brilliant thinks up original ways to solve problems by throwing conventional wisdom and the current state of the art; straight out of the window into the car park three floors below.
 
+Although those were different, simpler times; the state of software over-complexity is probably far worse now.
 
-The purpose of any programming language is to assist; and allow a person to more easily instruct a computer.
+The purpose of any programming language is to assist; support and enable a person to more easily instruct a computer.
 The person wants to solve a problem (e.g. write a game; perform a calculation; process some data, control a telescope etc.) 
 
 A computer needs to be told exactly what to do; it only understands extremely simple and tedious to express instructions.
 So a high level language tries to map the ideas of a human down to the level of the processor.
 
-FORTH is relatively successful at this; person gets to build a high level human readable description of the problem 
-out of the small building blocks that the computer can execute.
+FORTH is relatively successful at this; the person gets to build a high level human readable description of the problem. 
+By defining new words out of the small building blocks that the computer can execute.
 
 FORTH as a language (and sometimes operating system) provides a small responsive, interactive 
 (yet often unsafe and super dangerous) coding environment. 
 Since it is interactive; it can be very productive.
 
-Perhaps we can understand FORTH better if we use it to actually write an application.
+**Perhaps we can understand FORTH better if we use it to actually write an application.**
 
 First some more thoughts.
 
@@ -26,19 +27,14 @@ First some more thoughts.
 
 The online FORTH community if it can be described as one; is a strange and toxic mix 
 of highly astute professionals; commercial business people who sell niche embedded systems products; 
-skilled language implementors; enthusiasts; and infuriating trolls with very severe mental health issues.
+skilled language creators; amateur enthusiasts; and infuriating trolls with very severe mental health issues.
 
 Suspiciously few people discuss the great apps they have written in FORTH in the last two or three decades.
 
-Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful 
-and superior class to all others.  (They seem to *think* they are as good as rust or haskell programmers.)
+Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  (They seem to *think* they are as good as rust or Haskell programmers.)
 It is possible to like and enjoy FORTH while not getting all stuck up about it.
 
-There is also the same bewildered sense that others just do not grok the special FORTH secret sauce.
-Along with the disappointment that FORTH is not a popular language; and the sadness that everyone just uses Python.
-
 All public FORTH newsgroups and online forums are best avoided due to the chronic troll infestation.
-
 
 
 ## Conformance of a system designed by and for non-conformists
@@ -57,8 +53,8 @@ FORTH is extensible; new structures; new control flow; object oriented systems; 
 This level of extensibility allows for the definition of new domain specific languages.
 
 It is also entirely possible to regard FORTH as just a nice standard library of useful functions.
-This was especially useful on smaller micros back when the CPUs had a very limited instruction set 
-and typically didnt even know how to divide two numbers.
+This was especially useful on smaller micros back when the computers had very limited instruction sets 
+and typically didn't even know how to divide two numbers.
 
 FORTH is typically single threaded; the FORTH dictionary contains a great deal of mutable global state.
 Even so FORTH is well able to support cooperative multi-tasking by switching contexts only at safe points; this 
@@ -137,9 +133,11 @@ Lets not even get into fiddling with the return stack; which you can also freely
 
 FORTH words; are composed either of data, of lists of other FORTH words; or of assembly language or machine code definitions.
 
-Contrary to the untyped data stack the FORTH words are actually strongly typed.
-The first element in the list; can be regarded as the pointer to the words class; that governs its behaviour.
-For example some words are variables; some are constants; some are high level procedure definitions and some are code.
+Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
+The first element in the words list; can be regarded as the pointer to the words class; that governs its behaviour.
+For example some words are variables; some are constants; some are high level procedure definitions and some are low level code.
+
+**FORTH as an assembler**
 
 FORTH typically includes an assembler; which allows you to write code words.
 FORTH assemblers include machine instructions; and also FORTH-like control flow constructs; which are best described as very weird.
