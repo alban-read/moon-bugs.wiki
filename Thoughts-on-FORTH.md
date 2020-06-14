@@ -160,6 +160,7 @@ FORTH is a great assembler; as it allows you to write lots of small code words; 
 combine them together into larger words; under the supervision of the FORTH inner interpreter.
 
 Consider that within a code word; you have your arguments on the stack; that you can fetch; you can return your results on the stack.
+
 And you have a set of local variables (the scratch machine registers) you can use for temporary values and computation.
 It is easier than writing assembler code in most other places.
 
@@ -252,8 +253,6 @@ Again you could do this by hand; look at the code in each word you are using; an
 In-lining by itself; can significantly speed code up; but if you did this manually you would notice that the code was stupidly redundant.
 
 Simply in-lining; creates a lot of redundant and inefficient instructions; and it is useful for the compiler to optimise the code.
-
-
 
 The following examples are from WF32 a very nice FORTH for windows; that I happen to use.
 
@@ -365,11 +364,9 @@ It is probably an issue for a compiler that the functions are so small; it makes
 
 The state of the art in C compilers; is in general way more advanced than the compiler in a typical FORTH system.
 
-The end result is that the C compiled code; will generally be faster than the FORTH code; and using FORTH you will need to revert to assembler 
-sometimes or often; which is fine; most FORTH code will be fast enough.
+The end result is that the C compiled code; will generally be faster than the FORTH code; complexity wins in the end.
 
-Some expensive commercial compilers are mainly written in FORTH; if so they place a lot of trust in the high quality of their  optimising compilers; to create words that are just as good as the skilled human. 
-Most available open source free FORTHS use a lot of assembler; reflecting a more pragmatic and realistic lack of confidence in their compilers.
+Most available open source free FORTH systems use a lot of assembler; reflecting a pragmatic and realistic lack of confidence in their compilers.
 
 
 **Open Source FORTHS**
