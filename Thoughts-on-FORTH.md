@@ -97,8 +97,10 @@ The FORTH outer interpreter (console) is very simple; you provide any arguments 
  first on the command line.
 So to test if 3 plus 4 is still 7; the following phrase is used.
 
+```FORTH
 3 4 + .
 =>7 ok
+```
 
 Which will return 7 to the console.
 
