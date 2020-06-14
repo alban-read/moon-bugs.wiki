@@ -555,7 +555,7 @@ FORTH is part of a larger family of languages; which include postscript, Factor,
 The picture below shows WF32 an interpreter and native code compiler running in Windows Terminal; finally a decent terminal. We can see that WF32 has allocated a megabyte of memory; meanwhile the Windows Terminal is using 30MB.
 
 
-
+![Windows Terminal running Wf32](https://github.com/alban-read/moon-bugs/blob/master/wiki-assets/forthmem.PNG)
 
 
 
