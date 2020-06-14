@@ -72,6 +72,8 @@ None the less FORTH is not a great match for modern multi-core systems; since it
 FORTH functions/procedures/literals/variables/constants (everything) are typically stored by name in the big global 
 dictionary and called words.
 
+### The FORTH dictionary 
+
 The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
 
 It is not recycled; compacted; garbage collected or in any sense at all, dynamic.
@@ -87,6 +89,8 @@ For dynamic allocations; that last for the duration of your word; you can use so
 
 This is especially useful for string manipulation; FORTH is not, by the way; my first choice for text processing.
 
+### The FORTH stacks
+
 To execute any words you can just type them in as commands into the console.
 
 FORTH words take values off an explicit stack and return values to that same stack.
@@ -97,6 +101,7 @@ other than performing a function that transforms the stack.
 The FORTH kernel is full of words that work exactly like that.
 FORTH words for this reason are also very easy to test.
 
+### Global and Local
 
 It is possible (and tempting) to also use global variables defined in the dictionary.
 
@@ -105,6 +110,8 @@ surely you should be writing a lot of smaller, more understandable words instead
 
 True HEAP allocation is available also; either using the operating system memory allocations; or rolling your own heap.
 You can even have a garbage collected heap; you just need to implement it entirely yourself from scratch.
+
+**FORTH Interaction**
 
 The FORTH outer interpreter (console) is very simple; you provide any arguments needed to a word by entering them
  first on the command line.
@@ -117,6 +124,8 @@ So to test if 3 plus 4 is still 7; the following phrase is used.
 ```
 
 Which should return 7 to the console.
+
+### FORTH is not safe
 
 The FORTH interpreter is great at recognising things that are not words; and pushing them onto the parameter stack.
 
@@ -149,6 +158,8 @@ Execute took a number off the data stack; and called it.
 
 Lets not even get into fiddling with the return stack; which you can also freely do.
 
+### FORTH words
+
 FORTH words; are composed either of data, of lists of other FORTH words; or of assembly language or machine code definitions.
 
 Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
@@ -160,7 +171,7 @@ For example some words are variables; some are constants; some are high level pr
 You can define your own new types of words; and the create instances of them.
 
 
-**FORTH as an assembler**
+###  FORTH as an assembler 
 
 FORTH typically includes an assembler; which allows you to write code words; without entering hex digits.
 
@@ -189,7 +200,7 @@ It is easier than writing assembler code in most other places.
 In general functions in FORTH are very small; and very widely reused; which is good.
 
 
-**Performance**
+### FORTH Performance
 
 This is interesting; there are typically two interpreters in FORTH; and a compiler.
 
@@ -257,7 +268,7 @@ Mixing code and date has negative performance impacts on caches.
 It is probably worth splitting the code in the dictionary from the data in the dictionary.
 
 
-**The FORTH compiler.**
+### The FORTH compiler.
 
 The FORTH compiler varies by implementation and goes all the way from very simple to fully optimising.
 
@@ -273,7 +284,7 @@ instructions to the lower level code words.
 
 This is subroutine threading; it is a weak form of compilation; and not always faster than a direct threading inner interpreter.
 
-**Optimising compilers**
+### Optimising compilers
 
 It is possible for a FORTH implementation to start with the indirectly threaded approach; then add some words to optimize a high level word into a subroutine threaded code word.
 
