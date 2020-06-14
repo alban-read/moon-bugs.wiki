@@ -54,7 +54,8 @@ One trap for choosing FORTH to develop an application is that it is tempting to 
 instead of actually writing any applications using it. 
 
 Writing an application does involve extending FORTH with new words that just become part of the new system.
-FORTH is extensible; new structures; new control flow; object oriented systems; expert systems etc can, and have been added to it.
+
+FORTH is extensible; new structures; new control flow; object oriented systems; expert systems etc can be added to it.
 
 This level of extensibility allows for the definition of new domain specific languages.
 
