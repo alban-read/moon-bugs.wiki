@@ -25,7 +25,7 @@ First some more thoughts.
 
 ## FORTH online community - best avoided.
 
-The online FORTH community if it can be described as one; is a strange and toxic mix 
+The online FORTH community (if it can be described as one); is a strange and toxic mix 
 of highly astute professionals; commercial business people who sell niche embedded systems products; 
 skilled language creators; amateur enthusiasts; and infuriating trolls with very severe mental health issues.
 
@@ -33,13 +33,11 @@ Suspiciously few people discuss the great apps they have written in FORTH.
 
 Rather like LISP; FORTH attracts some extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  
 
-(Some seem to *think* they are as good as rust or Haskell programmers.)
-
 I believe is possible to like and enjoy FORTH while not getting all stuck up about it.
 
 All public FORTH newsgroups and online forums are best avoided due to the chronic troll infestation.
 
-If this seems like a harsh criticism; go ahead and take a look at a FORTH online user group.
+If this seems like a harsh criticism; go ahead and take a look at any FORTH online user group.
 
 
 ## Conformance of a system designed by non-conformists
@@ -57,7 +55,7 @@ instead of actually writing any applications using it.
 
 Writing an application does involve extending FORTH with new words that do become just like part of the new system.
 
-FORTH is extensible; new structures; new control flow; object oriented systems; expert systems etc can be added to it.
+FORTH is very extensible; It is possible to add new structures; new control flow; object oriented systems; expert systems etc can be added to it.
 
 This level of extensibility allows for the definition of new domain specific languages.
 
@@ -86,15 +84,15 @@ Is not like a Python etc Dictionary.
 
 FORTH functions/procedures/literals/variables/constants (everything) are stored by name in a big global list called the dictionary; functions are called words in the dictionary.
 
-The FORTH dictionary is rather static; it is like a list that always grows; it can only be shrunk by deleting the latest words  at the top; back to some previous point.
+The FORTH dictionary is like a list that always grows; it can only be shrunk by deleting the latest word at the top; back to some previous point.
 
 It is not recycled; compacted; garbage collected or in any sense at all, dynamic.
 
 If you define a word; you can redefine a new copy of it later in time; and later in the dictionary.
 
-The original word continues to work; and be referenced by all earlier words.
+The original word continues to work; and to be referenced by all earlier words.
 
-All later words will use your new word.
+Only later words will use your new word.
 
 This is deliberate.
 
@@ -102,7 +100,7 @@ The Dictionary is not sorted; FORTH generally just brutally searches it.
 
 This can still be reasonably fast as the Dictionary can be split into N lists; based on for example the length of a word.
 
-Also the dictionary is split into vocabularies; an example would be the assembler has its own vocabulary; this stops the users view being hopelessly cluttered; and also allows the names of words to be defined as appropriate.
+Also the dictionary is split into vocabularies; an example would be the assembler has its own vocabulary; this stops the users view being hopelessly cluttered with internal words; and also allows the names of words to be defined as appropriate.
 
 The user chooses the search order; and in which vocabulary new words are being created.
 
@@ -132,7 +130,7 @@ FORTH words should be re-entrant; not reliant on anything beyond the stack for i
 
 ### Global and Local
 
-It is possible (and tempting) to also use global variables defined in the dictionary.
+It is possible (and tempting) to use lots of global variables defined in the dictionary.
 
 LOCAL variables (that last for the duration of a word) are also available if necessary.
 If you do use LOCALS; you are creating stack allocated variables just like C etc.
@@ -211,7 +209,7 @@ Those were some words from the dictionary.
 
 ### What are FORTH words?
 
-Contrary to the freely typed parameter stack; FORTH words are actually strongly typed.
+Contrary to the freely typed parameter stack; FORTH words are strongly typed.
 
 The first element in the words list; can be regarded as the pointer to the words class; that governs its behaviour.
 
@@ -241,6 +239,7 @@ variable user-name
 mov     ecx $804FEC                        
 jmp     ' dovar                          
 ```
+
 When we type user-name it runs its class DOVAR that returns its own address.
 e.g.
 ```FORTH
@@ -258,9 +257,9 @@ user-name count type
 =>Alban Read- is bored of writing notes. ok
 ```
 
+The word ``` variable ``` builds variables; the word ``` : ``` compiles new words from text; the word  ``` code ``` builds new code words etc.
 
-
-You can define your own new types of words; and then create instances of them with words like variable; which is a word building word.
+In FORTH you can define your own new types of words; and then create instances of them with words like variable; which is a word building word.
 
 
 ###  FORTH as an assembler 
