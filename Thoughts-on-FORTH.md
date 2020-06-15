@@ -31,16 +31,18 @@ skilled language creators; amateur enthusiasts; and infuriating trolls with very
 
 Suspiciously few people discuss the great apps they have written in FORTH.
 
-Rather like LISP; FORTH attracts extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  
+Rather like LISP; FORTH attracts some extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  
 
-(They seem to *think* they are as good as rust or Haskell programmers.)
+(Some seem to *think* they are as good as rust or Haskell programmers.)
 
 I believe is possible to like and enjoy FORTH while not getting all stuck up about it.
 
 All public FORTH newsgroups and online forums are best avoided due to the chronic troll infestation.
 
+If this seems like a harsh criticism; go ahead and take a look at a FORTH online user group.
 
-## Conformance of a system designed by and for non-conformists
+
+## Conformance of a system designed by non-conformists
 
 Many FORTH systems attempt to satisfy ANS standards; while usually providing many more functions.
 
@@ -53,15 +55,15 @@ The standard is still useful.
 One trap for choosing FORTH to develop an application is that it is tempting to endlessly extend and re-invent FORTH 
 instead of actually writing any applications using it. 
 
-Writing an application does involve extending FORTH with new words that just become part of the new system.
+Writing an application does involve extending FORTH with new words that do become just like part of the new system.
 
 FORTH is extensible; new structures; new control flow; object oriented systems; expert systems etc can be added to it.
 
 This level of extensibility allows for the definition of new domain specific languages.
 
 It is also possible to regard FORTH as just a nice standard library of useful functions.
-This was especially useful on smaller micros back when the computers had very limited instruction sets 
-and didn't even know how to divide two numbers.
+
+This was especially useful on smaller micros back when the computers didn't even know how to divide two numbers.
 
 
 ### Single threaded
@@ -96,11 +98,19 @@ All later words will use your new word.
 
 This is deliberate.
 
-The Dictionary is not sorted; FORTH just brutally searches it.
+The Dictionary is not sorted; FORTH generally just brutally searches it.
 
 This can still be reasonably fast as the Dictionary can be split into N lists; based on for example the length of a word.
 
-For dynamic allocations; that last for the duration of a word; you can use some scratch space at the end of the dictionary.
+Also the dictionary is split into vocabularies; an example would be the assembler has its own vocabulary; this stops the users view being hopelessly cluttered; and also allows the names of words to be defined as appropriate.
+
+The user chooses the search order; and in which vocabulary new words are being created.
+
+The Dictionary contains global definitions.
+
+In memory the Dictionary grows up; it is normal for the parameter stack to grow down towards it.
+
+For temporary and dynamic allocations; that last for the duration of a word; you can use some scratch space at the end of the dictionary; in the empty space between the end of the dictionary and the parameter stack.
 
 This is especially useful for string manipulation; FORTH is not, by the way; my first choice for text processing.
 
@@ -267,10 +277,9 @@ FORTH assemblers are often implemented with very non-standard back to front synt
 Many FORTH implementations do have an assembler that somewhat resembles standard vendor assembly syntax.
 None the less they are not standard; and they are often not well documented.
 
-Thanks to the simple and strange assemblers; even two FORTHS for the same processor are not often very compatible with each other.
+Thanks to the strange assemblers; two FORTH systems for the same processor are not often very compatible with each other.
 
-All the code words follow the same universal calling convention; the word takes values from the stack; loads them into 
-machine registers; performs any operations; and places the results back on the stack.
+All the code words follow the same universal calling convention; a running word takes values from the stack; loads them into machine registers; performs any operations; and places the results back on the stack.
 
 FORTH is a great assembler; as it allows you to write lots of small code words; test them individually; and then
 combine them together into larger words; under the supervision of the FORTH inner interpreter.
@@ -301,9 +310,9 @@ There is conceptually (and often in reality) a second inner interpreter; that `r
 A FORTH compiled word must contain at least some literal (immediate) data; and the addresses of a list of other words to call.
 
 In some execution models high level words are nothing but list of addresses; and some literal data.
-This is very nice; as you can de-compile them back to FORTH; and analyse them etc.
+This is very nice; as you can convert them back to FORTH; and analyse them etc.
 
-The inner interpreter threads it way through the addresses; calling them in turn; at some point reaching a word that is code; which it has the processor jump to; the code words are executed by the actual processor.
+The inner interpreter threads its way through the addresses; calling them in turn; at some point reaching a word that is code; which it has the processor jump to; the code words are executed by the actual processor.
 
 The inner interpreter and associated code words are creating a virtual machine that understands how to execute FORTH.
 
@@ -333,13 +342,28 @@ To make that fast; all you need to do is hire a team of experts; and have them s
 This is the mainstream approach.
 
 In FORTH some words know to do something at compile time;  these immediate or compile-time words run code while a new word is being compiled.
+
 These include words like IF; that will compile in the necessary test and branch data.
 
-Often in FORTH many of the words in the dictionary are implemented as code words in assembly language even ones that could be quite reasonably written in FORTH.
+### Extensive use of code words
 
-The lack of FORTH in FORTH systems; really contributes to a lack of portability.
+Often in FORTH many of the words in the dictionary are implemented as code words in assembly language.
 
-This frequent use of code words; also makes FORTH seem faster; in essence you are actually running hand written assembler from the kernel under your own code.
+Even ones that could be quite reasonably written in FORTH.
+
+In theory; very few words need to be written in assembler.
+
+Code words are needed to do maths or low level input/output, to provide an interface to the operating system.
+
+The lack of FORTH source code in FORTH systems; really contributes to a lack of portability.
+
+This frequent use of code words; does make a FORTH system faster; in essence you are actually running hand written assembler from the FORTH kernel under your own code.
+
+When you are writing a code word; you typically have some scratch registers available that you can use as local variables within that word; it can seem easier to handle the parameter stack from assembler.
+
+If this seems to be the case; the choices are to use LOCAL variables and or to create smaller less complex words.
+
+The suspicion that words in FORTH may be code words because it is easier to write them that way is not a great advert for the language.
 
 Any large program is full of function calls.
 
