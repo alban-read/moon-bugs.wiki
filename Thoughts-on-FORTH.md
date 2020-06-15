@@ -509,7 +509,11 @@ See shifts considered harmful.
 
 https://apps.dtic.mil/dtic/tr/fulltext/u2/a031883.pdf
 
-FORTH with an optimising compiler is reasonably quick; it is not likely to be as fast as a commercial C compiler.
+The way the FORTH compiler works; is very unique and interesting.
+
+The FORTH interpreter is very fast for an interpreter.
+
+
 
 ### Avoid diversions
 
