@@ -1,3 +1,7 @@
+### Moon Bugs aka Lunar Marauders aka Chariots of Selene.
+
+_More thought in the name; than goes into the game._
+
 This is where I outline my plan for the moon-bugs app.
 
 I plan to write a game of moon bugs to relax and unwind after work.
