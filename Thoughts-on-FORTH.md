@@ -246,7 +246,11 @@ e.g.
 user-name  ok[1]
 . 8409068  ok
 ```
-That was a lot of detail.
+
+In this version of FORTH; the address where the words data begins; is being passed to DOVAR in ecx.
+
+That was a lot of behind the scenes detail.
+
 You can just use the variable like so.
 
 ```FORTH
