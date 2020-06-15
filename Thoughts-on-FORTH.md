@@ -442,9 +442,9 @@ In WF32 the logic for optimising power of 2 multiplications is here :-
     >r asm[ imul eax eax r> a;]
     ;
 ```
-It is readable; if the user tries ```  2 * ``` it is recognised as equivalent to the single code word ``` 2* ``` which does an add; and that is compiled instead.
+It is readable; if the user tries ```  2 * ``` it is recognised as equivalent to the single code word ``` 2* ``` 
 
-``` 2*  ``` is a common word defined here as an add (eax holds the top of stack):-
+``` 2*  ``` is a common word in FORTH defined here as an add (eax holds the top of stack):-
 
 ```FORTH
 code 2*         ( n1 -- n2 ) \ multiply n1 by two
@@ -452,18 +452,13 @@ code 2*         ( n1 -- n2 ) \ multiply n1 by two
       add     eax eax
       next; inline
 ```	  
-In a non-optimised FORTH to get the benefit of ``` 2*  ``` the user needs to be explicit about typing in  ```  2*  ``` 
-In fact this is normal behaviour for FORTH users.
+With the in-liner working the  ```  2*  ```  code word is included in the new word.
 
-With the in-liner working the  ```  2*  ```  code word would be included in the new word; and work correctly as an add.
+Even better there is general logic here for 4, 8, 16 .. to generate shifts.
 
-With the optimiser logic here; typing ``` 2 * ``` will cause also cause the ``` 2* ```` word to be used.
+If we multiplied by 3 or 5 times; the general slower case of imul would be used.
 
-Even better there is general logic for 4,8.. to generate shifts; meaning we have no desire to define 4*, 8*, 16* .. as words.
-
-For 3 or 5 times; the general slower case of imul would be used.
-
-If we felt a deep need to accelerate ``` * 3 ``` and ``` * 5 ``` or other cases in code we could also define these in assembler as:-
+If we have a deep need to accelerate ``` * 3 ``` and ``` * 5 ```  we could define these as:-
 
 ```FORTH
 code 3*         ( n1 -- n2 ) \ multiply n1 by three
@@ -476,7 +471,7 @@ code 5*         ( n1 -- n2 ) \ multiply n1 by five
       lea     eax dword { eax eax *4 }
       next; inline
 ```
-Now we have implemented some efficient INTEL ways of multiplying by three and five; and better still we can add them now to the compilers list of things to check.
+Then we could add them to the compilers list of things to watch out for.
 
 ```FORTH
 : imul-immed ( n )
@@ -492,38 +487,29 @@ Now we have implemented some efficient INTEL ways of multiplying by three and fi
     >r asm[ imul eax eax r> a;]
     ;
 ```
-From now on we pick up on any multiplications by 3 or 5 and optimise them.
+These cases are now optimised as well.
 
 We could define 10* as 
 ```FORTH
 : 10* 2* 5* ;
 ```
-and see the satisfying  results :-
+and see this is encoded as :-
 ```FORTH 
  add     eax eax                         
  lea     eax dword { eax eax *4 }       
 ```
-The same logic is not used to replace division with shifts.
+
+The same logic can not used to replace division with shifts.
 
 shifts are not equivalent to division for signed numbers; the behaviour is different.
  
 If you use ``` 2/ ``` you are expected to understand it is not equivalent to ``` 2 / ``` in all cases.
 
-See shift considered harmful. 
+See shifts considered harmful. 
 
 https://apps.dtic.mil/dtic/tr/fulltext/u2/a031883.pdf
 
-
-It is probably an issue for a FORTH compiler that the functions are so small; it makes optimisation harder of the whole program.
-
-The state of the art in C compilers; is in general way more advanced than the compiler in a typical FORTH system.
-
-The end result is that the C compiled code; will generally be faster than the FORTH code; complexity wins in the end.
-
-Most available open source free FORTH systems use a lot of assembler; reflecting a pragmatic and realistic lack of confidence in their compilers. 
-
-Nothing stops anyone writing a conventional recursive descent compiler for FORTH; it just sort of misses the whole point.
-
+FORTH with an optimising compiler is reasonably quick; it is not likely to be as fast as a commercial C compiler.
 
 ### Avoid diversions
 
