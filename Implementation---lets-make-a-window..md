@@ -4,11 +4,9 @@ I have waxed lyrical on the choice of computer language that being FORTH; WF32 t
 
 WF32 has no words for writing a game; not even a 2D one.
 
-We will need to make some things to get started
+We will need to make some things to get started.
 
-Thing one will be: 
-
-A display surface in a window; WF32 being a console application; the fun now begins to create a window.
+First we need a display surface; the fun now begins to create a window.
 
 ## Lets make a Window
 
