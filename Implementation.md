@@ -7,7 +7,11 @@ WF32 has no words for writing a game; not even a 2D one.
 We will need to make some things to get started
 
 Thing one will be: 
-A display surface in a window; WF32 being a console application; the fun begins.
+
+A display surface in a window; WF32 being a console application; the fun now begins to create a window.
+
+
+## Lets make a Window
 
 
 ```FORTH
@@ -28,11 +32,7 @@ app-title 1+ value app-title
 
 0 call GetModuleHandle value hmod  
  
-: wm_created 
-  ." WM created" ;
-
 0 value win-calls
-
 : test 
 	1 +to win-calls ." !" 0 ;
 
@@ -45,16 +45,11 @@ app-title 1+ value app-title
 align create wind-class
  CS_HREDRAW + CS_VREDRAW ,  
  ' MyWndProc , 	 
- 0 , 			 
- 0 , 			 
- hmod , 		 
- 0 , 			 
- 0 , 			 
- COLOR_BACKGROUND , 	 
+ 0 ,  0 ,  hmod , 		 
+ 0 ,  0 ,  COLOR_BACKGROUND , 	 
  0 , 			 
  app-name , 		 
- 0 ,
- 0 ,
+ 0 ,  0 ,
  
 : register-class
 	 wind-class call RegisterClassA ;
@@ -70,5 +65,54 @@ register-class value class-atom
 make-window value hwnd
 
 ```
+
+First define some imports; this list will grow as we need more and more windows functions.
+
+The app needs a name that will be used for the windows class; and a title.
+These are zero terminated not FORTH counted strings; so they have the extra zero added; and the words
+once created are redefined to skip the count byte.
+
+There is a bit of work to do to even create a window.
+We need to get the module or instance handle of our running program.
+
+I store that in the value hmod as we need it later.
+
+win-calls is a variable that is there so that test can tell us it is seeing us some windows messages.
+
+Test is a function that increments win-calls and displays a ! when it sees a message.
+This will get old very soon; but at this point; it is good know that the wind-proc works.
+
+MyWndProc is a callback function (cheers Alex for making that easy!) it is the windows procedure 
+which will run when the window we are creating sends any messages.
+
+After the procedure; and its test function; I laid out the windows class structure in memory.
+
+The key bits for the windows class are its name, its procedure and its module or instance handle.
+
+Then I defined register-class to register it.
+
+Next make-window is defined
+
+So from now on we have the defined windows class; we can register the class and we can make the window.
+
+The window will return a windows handle when it is created and that is held in hwnd.
+
+If something is wrong it returns 0 and GetLastError could be used to see why.
+
+Note that make-window will seem to do exactly nothing; as no window is shown.
+
+The very minimal windows procedure just calls test; and returns 0 to any windows message.
+
+MyWndProc needs to grow a great deal. 
+At this point the fact that something is printed; proves that the procedure is being called back 
+by windows.
+
+
+
+
+
+
+
+
 
 
