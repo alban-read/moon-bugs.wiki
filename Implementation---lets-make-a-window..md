@@ -63,13 +63,13 @@ I store that in the value hmod as we need it later.
 ;
 ```
 
+win-calls is used to keep a count of windows messages; if the windows procedure is not called, due to a bug perhaps, it will be zero.
 
-win-calls is a variable that is there so that test can tell us it is seeing us some windows messages.
+Test is a function that increments win-calls and displays an ! in astonishment when FORTH sees a message.
 
-Test is a function that increments win-calls and displays a ! when it sees a message.
 This will get old very soon; but at this point; it is good know that the wind-proc works.
 
-MyWndProc is a callback function (cheers Alex for making that easy!) it is the windows procedure 
+MyWndProc is a callback function (cheers Alex for making callbacks easy!) it is the windows procedure 
 which will run when the window we are creating sends any messages.
 
 After the procedure; and its test function; I laid out the windows class structure in memory.
@@ -114,12 +114,12 @@ The window will return a windows handle when it is created and that is held in h
 
 If something is wrong it returns 0 and GetLastError could be used to see why.
 
-Note that make-window will seem to do exactly nothing; as no window is shown.
+Note that make-window will seem to do nothing; as no window is shown.
 
 The very minimal windows procedure just calls test; and returns 0 to any windows message.
 
-MyWndProc needs to grow a great deal. 
-At this point the fact that something is printed; proves that the procedure is being called back 
+MyWndProc needs to grow a great deal soon.
+At this point the fact that something is printed; proves that the procedure is being `called back` 
 by windows.
 
 This was the output; a great success 
