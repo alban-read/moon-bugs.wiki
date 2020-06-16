@@ -14,6 +14,11 @@ A display surface in a window; WF32 being a console application; the fun now beg
 ## Lets make a Window
 
 
+
+First define some imports; this list will grow as we need more and more windows functions.
+
+
+
 ```FORTH
 
 library WinUser
@@ -24,14 +29,37 @@ library WinUser
 0 import: GetLastError 
 4 import: DefWindowProcA
 
+```
+
+The app needs a name that will be used for the windows class; and a title.
+These are zero terminated not FORTH counted strings; so they have the extra zero added; and the words
+once created are redefined to skip the count byte.
+
+
+``` FORTH
+
 create app-name ," MoonBugs" 0 ,
 app-name 1+ value app-name
 
 create app-title ," Moon Bugs" 0 ,
 app-title 1+ value app-title
 
+```
+
+
+There is a bit of work to do to even create a window.
+We need to get the module or instance handle of our running program.
+
+```FORTH
+
 0 call GetModuleHandle value hmod  
- 
+
+```
+
+I store that in the value hmod as we need it later.
+
+```FORTH
+
 0 value win-calls
 : test 
 	1 +to win-calls ." !" 0 ;
@@ -40,8 +68,21 @@ app-title 1+ value app-title
 	test 
 	0
 ;
+```
 
- 	
+
+win-calls is a variable that is there so that test can tell us it is seeing us some windows messages.
+
+Test is a function that increments win-calls and displays a ! when it sees a message.
+This will get old very soon; but at this point; it is good know that the wind-proc works.
+
+MyWndProc is a callback function (cheers Alex for making that easy!) it is the windows procedure 
+which will run when the window we are creating sends any messages.
+
+After the procedure; and its test function; I laid out the windows class structure in memory.
+
+
+```FORTH
 align create wind-class
  CS_HREDRAW + CS_VREDRAW ,  
  ' MyWndProc , 	 
@@ -54,6 +95,21 @@ align create wind-class
 : register-class
 	 wind-class call RegisterClassA ;
 
+```
+
+The key bits for the windows class are its name, its procedure and its module or instance handle.
+
+Then I defined register-class to register it.
+
+Next make-window is defined
+
+
+
+``` FORTH
+ 
+
+ 	
+
 : make-window
  0 hmod 0 0  
  0 CW_USEDEFAULT		
@@ -65,33 +121,6 @@ register-class value class-atom
 make-window value hwnd
 
 ```
-
-First define some imports; this list will grow as we need more and more windows functions.
-
-The app needs a name that will be used for the windows class; and a title.
-These are zero terminated not FORTH counted strings; so they have the extra zero added; and the words
-once created are redefined to skip the count byte.
-
-There is a bit of work to do to even create a window.
-We need to get the module or instance handle of our running program.
-
-I store that in the value hmod as we need it later.
-
-win-calls is a variable that is there so that test can tell us it is seeing us some windows messages.
-
-Test is a function that increments win-calls and displays a ! when it sees a message.
-This will get old very soon; but at this point; it is good know that the wind-proc works.
-
-MyWndProc is a callback function (cheers Alex for making that easy!) it is the windows procedure 
-which will run when the window we are creating sends any messages.
-
-After the procedure; and its test function; I laid out the windows class structure in memory.
-
-The key bits for the windows class are its name, its procedure and its module or instance handle.
-
-Then I defined register-class to register it.
-
-Next make-window is defined
 
 So from now on we have the defined windows class; we can register the class and we can make the window.
 
