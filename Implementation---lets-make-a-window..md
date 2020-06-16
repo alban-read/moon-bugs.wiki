@@ -10,14 +10,9 @@ Thing one will be:
 
 A display surface in a window; WF32 being a console application; the fun now begins to create a window.
 
-
 ## Lets make a Window
 
-
-
 First define some imports; this list will grow as we need more and more windows functions.
-
-
 
 ```FORTH
 
@@ -46,8 +41,8 @@ app-title 1+ value app-title
 
 ```
 
-
 There is a bit of work to do to even create a window.
+
 We need to get the module or instance handle of our running program.
 
 ```FORTH
@@ -81,7 +76,6 @@ which will run when the window we are creating sends any messages.
 
 After the procedure; and its test function; I laid out the windows class structure in memory.
 
-
 ```FORTH
 align create wind-class
  CS_HREDRAW + CS_VREDRAW ,  
@@ -103,13 +97,7 @@ Then I defined register-class to register it.
 
 Next make-window is defined
 
-
-
 ``` FORTH
- 
-
- 	
-
 : make-window
  0 hmod 0 0  
  0 CW_USEDEFAULT		
@@ -136,6 +124,12 @@ MyWndProc needs to grow a great deal.
 At this point the fact that something is printed; proves that the procedure is being called back 
 by windows.
 
+This was the output; a great success 
+
+```FORTH
+register-class value class-atom  ok
+make-window value hwnd !!! ok
+```
 
 
 
