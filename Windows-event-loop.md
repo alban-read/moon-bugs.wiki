@@ -23,6 +23,18 @@ The event loop works on a MSG which is a structure.
 ```FORTH
 0 variable MSG 7 cells allot
 ```
+There are a few problems
+ 
+Once you enter the message loop; that is all your app now runs; the console session would stop.
+
+The messages for the console and the window do get mixed in.
+
+The windows procedure that handles the message needs to handle enough messages to the window to even operate.
+
+
+
+
+
 
 
 
