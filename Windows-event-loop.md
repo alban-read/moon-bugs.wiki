@@ -18,4 +18,13 @@ You Windows Application is a never ending loop that asks Windows if it has any m
 ```
 The polling loop is quite simple; it takes messages and passes them to the window.
 
+The event loop works on a MSG which is a structure.
+
+```FORTH
+0 variable MSG 7 cells allot
+```
+
+
+
+
 
