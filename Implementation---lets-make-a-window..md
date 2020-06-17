@@ -138,6 +138,7 @@ Note that make-window will seem to do nothing; as no window is shown.
 The very minimal windows procedure just calls test; and returns 0 to any windows message.
 
 MyWndProc needs to grow a great deal soon.
+
 At this point the fact that something is printed; proves that the procedure is being `called back` 
 by windows.
 
