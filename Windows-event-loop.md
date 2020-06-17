@@ -1,4 +1,4 @@
-Windows is an event drive system; when a user moves a mouse; that event raises a message.
+Windows is an event driven system; when a user moves a mouse; that event raises a message.
 
 Windows OS; sends messages to your windows procedure; the windows procedure is a big case statement that calls functions in your application. 
  
