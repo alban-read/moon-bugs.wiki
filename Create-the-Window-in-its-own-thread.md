@@ -36,7 +36,11 @@ app-name 1+ value app-name
 
 create app-title ," Moon Bugs" 0 ,
 app-title 1+ value app-title
+``` 
 
+I am being over-cautious with the variables.
+
+```FORTH
 0 call GetModuleHandle value hmod  
 8 cells allot
 0 value win-calls
@@ -49,7 +53,9 @@ align variable ps 24 cells allot
 0 value lresult 8 cells allot
 
 ```
-I am being over-cautious with the variables.
+Expanding the event loop; and fixing some bugs..
+
+There is no way we should have to handle WM_NCCREATE; but it gets the window created.
 
 ```FORTH
 
@@ -118,4 +124,87 @@ I am being over-cautious with the variables.
 ;
  
 ```
+The window class and the function to make the window.
+
+```FORTH
+
+	
+align 
+create wind-class
+ 0 ,  
+ ' MyWndProc , 	 
+ 0 , 			 
+ 0 , 			 
+ hmod , 		 
+ 0 , 			 
+ 0 , 			 
+ COLOR_WINDOW 1 + , 	 
+ 0 , 			 
+ app-name , 		 
+ 0 ,
+ 0 ,
+ 
+
+: register-class
+	 wind-class call RegisterClassA ;
+
+
+: make-window
+ 0 hmod 0 0  
+ CW_USEDEFAULT CW_USEDEFAULT		
+ CW_USEDEFAULT CW_USEDEFAULT 
+ WS_OVERLAPPEDWINDOW  app-title app-name 0 call CreateWindowExA
+;
+
+```
+The new poll loop; creates the window; you have to create the window on the thread that
+
+pumps the message queue.
+
+```FORTH
+: poll-loop   
+
+	init-thread 
+	register-class drop
+	make-window to hwnd
+	SW_SHOWDEFAULT hwnd call ShowWindow drop
+	BEGIN
+		." poll loop" cr
+		10 Sleep
+		BEGIN
+		0 0 hwnd MSG Call GetMessageA 
+		dup -1 = IF ." poll error" cr THEN
+		0 >  WHILE 
+			MSG call DispatchMessage drop
+		REPEAT 
+	AGAIN ;
+```
+Now the actual thread; I had to borrow the init-thread function; to ensure it is set up for FORTH.
+
+```FORTH
+hex
+ 
+variable tid
+variable thread-param
+
+: start 
+	tid 0 thread-param ['] poll-loop 0 0 call CreateThread drop ;
+```
+
+So the theory goes; you can have as many window loops as you like; if they live with their 
+
+Windows in their own threads.
+
+
+The loop pulls messages for the window on the thread; and the window proc handles them.
+
+We get to do all the work.
+
+Running start should display the window.
+
+And it sort of does ... almost ..
+
+
+
+
 
