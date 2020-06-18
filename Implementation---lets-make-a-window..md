@@ -149,7 +149,7 @@ register-class value class-atom  ok
 make-window value hwnd !!! ok
 ```
 
-
+This was a very limited success, as the window does not open yet..
 
 
 
