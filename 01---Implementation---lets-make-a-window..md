@@ -81,12 +81,14 @@ I store that in the value hmod as we need it later.
 	0 
 ;
 ```
+The nice looking case statement is full of bugs; count the dumb bugs for extra points.
 
 win-calls is used to keep a count of windows messages; if the windows procedure is not called, due to a bug perhaps, it will be zero.
 
 Test is a function that increments win-calls and displays an ! in astonishment when FORTH sees a message.
 
-This will get old very soon; but at this point; it is good know that the wind-proc works.
+This will get old very soon; but at this point; it is good know that the wind-proc (almost) works.
+
 
 MyWndProc is a callback function (cheers Alex for making callbacks easy!) it is the windows procedure 
 which will run when the window we are creating sends any messages.
@@ -152,8 +154,6 @@ make-window value hwnd !!! ok
 This was a very limited success, as the window does not open yet..
 
 
-
-
-[next](https://github.com/alban-read/moon-bugs/wiki/2---The-Windows-event-loop)
+ 
 
 
