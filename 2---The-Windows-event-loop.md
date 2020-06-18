@@ -34,7 +34,7 @@ The windows procedure that handles the message needs to handle enough messages t
 This still does not display a window; and the never ending loop blocks the console anyway.
 
 
-
+[next](https://github.com/alban-read/moon-bugs/wiki/30---Thoughts-on-FORTH)
 
 
 
