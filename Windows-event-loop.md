@@ -31,7 +31,7 @@ The messages for the console and the window do get mixed in.
 
 The windows procedure that handles the message needs to handle enough messages to the window to even operate.
 
-
+This still does not display a window; and the never ending loop blocks the console anyway.
 
 
 
