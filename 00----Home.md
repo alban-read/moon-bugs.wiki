@@ -44,7 +44,9 @@ If you clear a level of bugs; you proceed to the next level; which repeats; but 
 The object of the game is to kill as many moon-bugs as possible; and gain a high score.
 
 
+## The code
 
+The code here will be for talking points; the final running code is in the repo.
 
 
 
