@@ -59,27 +59,22 @@ I store that in the value hmod as we need it later.
 
 4 callback: MyWndProc  ( hwnd uMsg wParam lParam )
 	 
-        test // display that we are alive..
-	2 pick ( uMsg ) CASE
+	1 +to win-calls
+   
+	umsg@ WM_NCCREATE = IF
+		discard TRUE EXIT 
+	THEN
 	
-		WM_NCCREATE OF
-			TRUE EXIT  
-		ENDOF
-		
-		WM_CREATE OF
-			0 EXIT 
-		ENDOF
-		
-		WM_SHOWWINDOW OF
-			0 EXIT 
-		ENDOF
-		
-	DefWindowProcA
-	
-	ENDCASE
-	
-	0 
-;
+	umsg@  WM_CREATE = IF
+		discard  0 
+		EXIT 
+	THEN
+ 	
+ 	." defproc " .message
+	call DefWindowProcA
+ 
+	EXIT ;
+
 ```
 The nice looking case statement is full of bugs; count the dumb bugs for extra points.
 
