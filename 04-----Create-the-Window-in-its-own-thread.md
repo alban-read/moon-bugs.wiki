@@ -59,67 +59,64 @@ There is no way we should have to handle WM_NCCREATE; but it gets the window cre
 
 ```FORTH
 
-: for-us? MSG @ hwnd = ;
 
 4 callback: MyWndProc  ( hwnd uMsg wParam lParam )
 	 
 	1 +to win-calls
-	0 to lresult 
-	
-	 ." in "  
-	.s cr
-	
-	hwnd 0 > IF
-		3 pick hwnd = not IF 
-		." not my window " 
-		THEN
-	THEN
-	cr
-	
-	2 pick ( uMsg )  WM_NCCREATE = IF
-		4drop 
-		TRUE
-		EXIT 
+    
+	.message
+	 
+	umsg@ WM_NCCREATE = IF
+		4drop TRUE EXIT 
 	THEN
 	
-	2 pick ( uMsg )  WM_CREATE = IF
+	umsg@  WM_CREATE = IF
 		4drop  0 
 		EXIT 
 	THEN
 
-	2 pick ( uMsg ) WM_DESTROY = IF
+	umsg@ WM_DESTROY = IF
 		0 PostQuitMessage
 		4drop 0 EXIT 
 	THEN
 	
-	2 pick ( uMsg ) WM_PAINT = IF
-		4drop 
+	umsg@ WM_PAINT = IF
+	
 		." paint begin "  
 		ps hwnd call BeginPaint to hdc
 	
-		rect hwnd call GetClientRect drop 
+		hwnd@ rect swap call GetClientRect drop 
 		
 		COLOR_WINDOWFRAME  1 +  rect hdc call FillRect drop
 		
+		hwnd@ ps swap call EndPaint drop
 		
-		ps hwnd call EndPaint drop
-		0 
 		." end "
-		.s cr EXIT 
+		.s cr 
+		4drop 0 EXIT 
+		
 	THEN  
 		
-	2 pick ( uMsg )  WM_SETCURSOR = IF
+	umsg@ WM_SETCURSOR = IF
 		4drop 
 		TRUE
 		EXIT 
 	THEN	
 		
-		
- 
- 	." defproc" .s
+	umsg@ WM_NCHITTEST = IF
+		." hit x y "
+		lparam@ lowword .
+		lparam@ hiword .
+		.message
+		cr
+		call DefWindowProcA
+		EXIT
+	THEN	
+			
+ 	." defproc " .message
 	call DefWindowProcA
-	." -- " .s cr 
-	EXIT
+ 
+	EXIT ;
 
 ;
  
