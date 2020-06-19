@@ -1,6 +1,8 @@
 ### The idea is simple
 
-Put the window in its own thread; then start the thread.
+We want the console running and also a window for the game graphics.
+
+So put the window in its own thread; then start the thread.
 
 This should leave the console still usable; and perhaps .. display the window.
 
