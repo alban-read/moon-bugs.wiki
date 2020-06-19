@@ -76,11 +76,12 @@ I store that in the value hmod as we need it later.
 	EXIT ;
 
 ```
-The nice looking case statement is full of bugs; count the dumb bugs for extra points.
+
+I started out with a nice looking case statement; it turned out that IF is easier.
 
 win-calls is used to keep a count of windows messages; if the windows procedure is not called, due to a bug perhaps, it will be zero.
 
-Test is a function that increments win-calls and displays an ! in astonishment when FORTH sees a message.
+Test is a function that increments win-calls and displays an ! in sheer astonishment when FORTH sees a message.
 
 This will get old very soon; but at this point; it is good know that the wind-proc (almost) works.
 
@@ -146,7 +147,7 @@ register-class value class-atom  ok
 make-window value hwnd !!! ok
 ```
 
-This was a very limited success, as the window does not open yet..
+This was a very limited success, as the window does not actually open yet..
 
 
  
