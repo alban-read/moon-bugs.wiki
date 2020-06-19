@@ -205,7 +205,9 @@ Running start should display the window.
 
 And it sort of does ... almost ..
 
+The new thread was a success; and since I have a few threads on my desktop system; I am thinking of perhaps putting other parts of the game into threads as well.
 
+Perhaps the sprite motion. We will see.
 
 
 
