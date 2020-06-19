@@ -59,6 +59,8 @@ Expanding the event loop; and fixing some bugs..
 
 There is no way we should have to handle WM_NCCREATE; but it gets the window created.
 
+This is programming by experimentation.
+
 ```FORTH
 
 
