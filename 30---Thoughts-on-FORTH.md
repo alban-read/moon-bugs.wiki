@@ -19,27 +19,7 @@ FORTH as a language (and sometimes operating system) provides a small responsive
 (yet often unsafe and super dangerous) coding environment. 
 Since it is interactive; it can be very productive.
 
-**Perhaps we can understand FORTH better if we use it to actually write an application.**
-
-First some more thoughts.
-
-## FORTH online community - best avoided.
-
-The online FORTH community (if it can be described as one); is a strange and toxic mix 
-of highly astute professionals; commercial business people who sell niche embedded systems products; 
-skilled language creators; amateur enthusiasts; and infuriating trolls with very severe mental health issues.
-
-Suspiciously few people discuss the great apps they have written in FORTH.
-
-Rather like LISP; FORTH attracts some extreme fanatics that believe their mastery of the language places them into a uniquely powerful and superior class to all others.  
-
-I believe is possible to like and enjoy FORTH while not getting all stuck up about it.
-
-All public FORTH newsgroups and online forums are best avoided due to the chronic troll infestation.
-
-If this seems like a harsh criticism; go ahead and take a look at any FORTH online user group.
-
-
+ 
 ## Conformance of a system designed by non-conformists
 
 Many FORTH systems attempt to satisfy ANS standards; while usually providing many more functions.
@@ -48,36 +28,16 @@ It still seems that many very useful (even essential) common words that you real
  
 The standard is still useful.
 
-### The FORTH trap
+### A FORTH trap
 
 One trap for choosing FORTH to develop an application is that it is tempting to endlessly extend and re-invent FORTH 
 instead of actually writing any applications using it. 
 
 Writing an application does involve extending FORTH with new words that do become just like part of the new system.
 
-FORTH is very extensible; It is possible to add new structures; new control flow; object oriented systems; expert systems etc can be added to it.
-
-This level of extensibility allows for the definition of new domain specific languages.
-
 You have to ask yourself, is this new word going to be a part of my app.
 
 Do you need to write an entire generic object oriented class library; or should you just open a window?
-
-It is also possible to regard FORTH as just a nice standard library of useful functions.
-
-This was especially useful on smaller micros back when the computers didn't even know how to divide two numbers.
-
-
-### Single threaded
-
-FORTH is usually single threaded; the FORTH dictionary contains a great deal of mutable global state.
-
-Even so FORTH is well able to support cooperative multi-tasking by switching contexts only at safe points; this 
-has been used both for background tasks and interactive time sharing where each user has their own set of user variables.
-
-Twenty or thirty years ago; this was quite useful; when time-sharing was more in vogue; 
-and the average system was less powerful than a modern wrist watch.
- 
 
 ### The FORTH dictionary 
 
