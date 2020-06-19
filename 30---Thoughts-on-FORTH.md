@@ -61,6 +61,8 @@ This level of extensibility allows for the definition of new domain specific lan
 
 You have to ask yourself, is this new word going to be a part of my app.
 
+Do you need to write an entire generic object oriented class library; or should you just open a window?
+
 It is also possible to regard FORTH as just a nice standard library of useful functions.
 
 This was especially useful on smaller micros back when the computers didn't even know how to divide two numbers.
@@ -75,10 +77,7 @@ has been used both for background tasks and interactive time sharing where each 
 
 Twenty or thirty years ago; this was quite useful; when time-sharing was more in vogue; 
 and the average system was less powerful than a modern wrist watch.
-
-None the less FORTH is not a great match for modern multi-core systems; since it is very likely to use only one core.
-
-
+ 
 
 ### The FORTH dictionary 
 
