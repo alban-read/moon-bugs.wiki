@@ -83,7 +83,7 @@ There is no way we should have to handle WM_NCCREATE; but it gets the window cre
 	umsg@ WM_PAINT = IF
 	
 		." paint begin "  
-		ps hwnd call BeginPaint to hdc
+	        hwnd@  ps swap call BeginPaint to hdc
 	
 		hwnd@ rect swap call GetClientRect drop 
 		
