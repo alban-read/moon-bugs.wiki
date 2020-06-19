@@ -59,6 +59,8 @@ FORTH is very extensible; It is possible to add new structures; new control flow
 
 This level of extensibility allows for the definition of new domain specific languages.
 
+You have to ask yourself, is this new word going to be a part of my app.
+
 It is also possible to regard FORTH as just a nice standard library of useful functions.
 
 This was especially useful on smaller micros back when the computers didn't even know how to divide two numbers.
