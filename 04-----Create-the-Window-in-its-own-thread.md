@@ -67,17 +67,17 @@ There is no way we should have to handle WM_NCCREATE; but it gets the window cre
 	.message
 	 
 	umsg@ WM_NCCREATE = IF
-		4drop TRUE EXIT 
+		discard TRUE EXIT 
 	THEN
 	
 	umsg@  WM_CREATE = IF
-		4drop  0 
+		discard  0 
 		EXIT 
 	THEN
 
 	umsg@ WM_DESTROY = IF
 		0 PostQuitMessage
-		4drop 0 EXIT 
+		discard 0 EXIT 
 	THEN
 	
 	umsg@ WM_PAINT = IF
@@ -93,12 +93,12 @@ There is no way we should have to handle WM_NCCREATE; but it gets the window cre
 		
 		." end "
 		.s cr 
-		4drop 0 EXIT 
+		discard 0 EXIT 
 		
 	THEN  
 		
 	umsg@ WM_SETCURSOR = IF
-		4drop 
+		discard 
 		TRUE
 		EXIT 
 	THEN	
@@ -117,7 +117,7 @@ There is no way we should have to handle WM_NCCREATE; but it gets the window cre
 	call DefWindowProcA
  
 	EXIT ;
-
+ 
 ;
  
 ```
