@@ -158,9 +158,9 @@ create wind-class
 ;
 
 ```
-The new poll loop; creates the window; you have to create the window on the thread that
+The new poll loop; creates the window; we have to create the window on the same thread that
 
-pumps the message queue.
+pumps its message queue.
 
 ```FORTH
 : poll-loop   
