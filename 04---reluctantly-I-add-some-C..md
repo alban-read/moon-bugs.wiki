@@ -27,6 +27,7 @@ library WINSHIM.dll
 
 ```
 
+The C side gets the message and passes it along.
 
 ```C
 // FORTH call back
