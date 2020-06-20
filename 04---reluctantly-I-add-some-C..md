@@ -10,13 +10,15 @@ I have added a small C DLL that fixes the callback related problem.
 
 You may recall that there are three parts to making a window; these are windows creation; the windows procedure and the message pump that sends the windows messages.
 
-Something I think in the windows procedure was the issue; to get the window running correctly; I have added a function make_window in C; that creates the windows; creates a windows procedure; and then forwards the messages on to the FORTH call back to do the work.
+Something I think in the windows procedure was the issue.
 
-This works ok; and can be changed later; if I figure out what the actual problem was.
+To get the window running correctly; I have added a function make_window in C; that creates the window; creates a windows procedure; and then forwards the messages on to the FORTH call back to do the work.
 
-The C code creates the window and one of the arguments is the FORTH callback that ends up in 'call_forth'
+This works ok; and can be changed later as and when I figure out what the actual problem was.
 
-In FORTH we add the DLL and use the one function it provides.
+The C code creates the window - one of the arguments is the FORTH callback that ends up in 'call_forth'
+
+In FORTH I add the DLL and use the one function it provides.
 
 ```FORTH 
 
@@ -97,7 +99,7 @@ And the FORTH does this
 
 FORTH still executes the thread; runs the message loop; and responds to all the messages.
 
-Every message we do not intercept is fed back to Windows in the C DLL.
+Every message FORTH does not intercept is fed back to Windows in the C DLL.
 
 We have two return patterns; we return_handled; if we took care of the whole message.
 
