@@ -2,9 +2,11 @@
 
 The goal here is to write the game in FORTH; which also brings in assembler.
 
-Reluctantly I also wrote some C; the reason is that something puzzling in the windows procedure call back was breaking; and I after being puzzled for a good percentage of total time spent on project so far; I decided to work around the problem.
+Reluctantly I also wrote some C; the reason is that something puzzling in the windows procedure call back was breaking; being puzzled is interesting but not productive.
 
-I have add a small C DLL that fixes the callback related problem.
+I decided to work around the problem.
+
+I have added a small C DLL that fixes the callback related problem.
 
 You may recall that there are three parts to making a window; these are windows creation; the windows procedure and the message pump that sends the windows messages.
 
