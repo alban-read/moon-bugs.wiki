@@ -12,7 +12,7 @@ Something I think in the windows procedure was the issue; to get the window runn
 
 This works ok; and can be changed later; if I figure out what the actual problem was.
 
-The C code creates the window and one of the arguments is the FORTH callback.
+The C code creates the window and one of the arguments is the FORTH callback that ends up in 'call_forth'
 
 In FORTH we add the DLL and use the one function it provides.
 
@@ -30,9 +30,6 @@ library WINSHIM.dll
 The C side gets the message and passes it along.
 
 ```C
-// FORTH call back
-	WNDPROC call_forth = nullptr;
-
 	LRESULT CALLBACK MainWndProc(
 		HWND hwnd,        // handle to window
 		UINT uMsg,        // message identifier
