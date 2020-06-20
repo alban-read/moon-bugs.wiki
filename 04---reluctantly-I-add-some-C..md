@@ -12,7 +12,21 @@ Something I think in the windows procedure was the issue; to get the window runn
 
 This works ok; and can be changed later; if I figure out what the actual problem was.
 
-The C code does this
+The C code creates the window and one of the arguments is the FORTH callback.
+
+In FORTH we add the DLL and use the one function it provides.
+
+```FORTH 
+
+library WINSHIM.dll
+5 import: make_window
+
+...
+
+400 600 10 10 ['] MyWndProc make_window to hwnd
+
+```
+
 
 ```C
 // FORTH call back
@@ -83,6 +97,23 @@ And the FORTH does this
 
 FORTH still executes the thread; runs the message loop; and responds to all the messages.
 
+Every message we do not intercept is fed back to Windows in the C DLL.
+
+We have two return patterns; we return_handled; if we took care of the whole message.
+
+We return windows_default if we want windows to also handle the message after us.
+
+```FORTH
+
+: return_handled  \ FORTH handled it
+  discard 4444 
+  postpone unnest  ; inline
+  
+: windows_default \ windows can handle
+  discard 0
+  postpone unnest  ; inline	
+	
+```
 
 
 
