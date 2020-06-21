@@ -15,13 +15,13 @@ First define some imports; this list will grow as we need more and more windows 
 ```FORTH
 
 library WinUser
-4 import: MessageBoxA
-0 import: GetModuleHandle
+4  import: MessageBoxA
+0  import: GetModuleHandle
 12 import: CreateWindowExA
-1 import: RegisterClassA
-0 import: GetLastError 
-4 import: DefWindowProcA
-
+1  import: RegisterClassA
+0  import: GetLastError 
+4  import: DefWindowProcA
+... etc 
 ```
 
 The app needs a name that will be used for the windows class; and a title.
