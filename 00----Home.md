@@ -46,7 +46,7 @@ The object of the game is to kill as many moon-bugs as possible; and gain a high
 
 ## The code
 
-The code here will be for talking points; the final running code is in the repo.
+The code snippets here will be for talking points; the final running code is in the repo.
 
 
 
