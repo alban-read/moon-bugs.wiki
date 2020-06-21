@@ -31,11 +31,9 @@ once created are redefined to skip the count byte.
 
 ``` FORTH
 
-create app-name ," MoonBugs" 0 ,
+create app-name ," !Moon-Bugs " 0 , 0 ,  
 app-name 1+ value app-name
-
-create app-title ," Moon Bugs" 0 ,
-app-title 1+ value app-title
+app-name 1+ value app-title
 
 ```
 
@@ -49,57 +47,52 @@ We need to get the module or instance handle of our running program.
 
 ```
 
-I store that in the value hmod as we need it later.
+We need to define a windows procedure
 
 ```FORTH
 
-0 value win-calls
-: test 
-	1 +to win-calls ." !" 0 ;
+4 callback: MyWndProc  {: hwnd uMsg wParam lParam | hdc _ps _rect  -- exit :}
 
-4 callback: MyWndProc  ( hwnd uMsg wParam lParam )
-	 
-	1 +to win-calls
-   
-	umsg@ WM_NCCREATE = IF
-		discard TRUE EXIT 
-	THEN
+        ." I was called by windows " cr
+
+	uMsg CASE 
+		
+		WM_CREATE OF
+			forth_handled EXIT
+		ENDOF 
 	
-	umsg@  WM_CREATE = IF
-		discard  0 
-		EXIT 
-	THEN
- 	
- 	." defproc " .message
-	call DefWindowProcA
- 
-	EXIT ;
+		WM_PAINT OF
+			8 cells malloc to _ps 
+			8 cells malloc to _rect 
+			_ps hwnd call BeginPaint to hdc
+			_rect hwnd call GetClientRect drop 
+			-10 -10 _rect call InflateRect drop
+			COLOR_MENUTEXT 1 +  _rect hdc call FillRect drop
+			_ps hwnd call EndPaint drop
+			_ps free
+			_rect free
+			 forth_handled EXIT
+		ENDOF  
+			
+		
+	ENDCASE
+
+
+	lParam wParam uMsg hwnd cr call DefWindowProcA  
+ ;
 
 ```
-
-I started out with a nice looking case statement; it turned out that IF is easier.
-
-win-calls is used to keep a count of windows messages; if the windows procedure is not called, due to a bug perhaps, it will be zero.
-
-Test is a function that increments win-calls and displays an ! in sheer astonishment when FORTH sees a message.
-
-This will get old very soon; but at this point; it is good know that the wind-proc (almost) works.
-
 
 MyWndProc is a callback function (cheers Alex for making callbacks easy!) it is the windows procedure 
 which will run when the window we are creating sends any messages.
 
-After the procedure; and its test function; I laid out the windows class structure in memory.
+We need to make a windows class
 
 ```FORTH
-align create wind-class
- CS_HREDRAW + CS_VREDRAW ,  
- ' MyWndProc , 	 
- 0 ,  0 ,  hmod , 		 
- 0 ,  0 ,  COLOR_BACKGROUND , 	 
- 0 , 			 
- app-name , 		 
- 0 ,  0 ,
+create wind-class
+ 0 , ' MyWndProc ,  0 ,  0 ,  hmod , 		 
+ 0 ,  0 , COLOR_WINDOW 1 + ,  0 ,  
+ app-name , 0 , 0 ,
  
 : register-class
 	 wind-class call RegisterClassA ;
@@ -108,20 +101,18 @@ align create wind-class
 
 The key bits for the windows class are its name, its procedure and its module or instance handle.
 
-Then I defined register-class to register it.
-
 Next make-window is defined
 
 ``` FORTH
-: make-window
- 0 hmod 0 0  
- 0 CW_USEDEFAULT		
- 0 CW_USEDEFAULT 
- 0 app-title app-name 0 call CreateWindowExA
-;
 
-register-class value class-atom
-make-window value hwnd
+: make-window
+	0 hmod 0 0  
+	CW_USEDEFAULT CW_USEDEFAULT		
+	CW_USEDEFAULT CW_USEDEFAULT 
+	WS_OVERLAPPED 
+	WS_BORDER + WS_SYSMENU + WS_MINIMIZEBOX + WS_VISIBLE +
+	app-title app-name 0 call CreateWindowExA 
+	;
 
 ```
 
@@ -129,27 +120,15 @@ So from now on we have the defined windows class; we can register the class and 
 
 The window will return a windows handle when it is created and that is held in hwnd.
 
-If something is wrong it returns 0 and GetLastError could be used to see why.
-
-Note that make-window will seem to do nothing; as no window is shown.
-
-The very minimal windows procedure just calls test; and returns 0 to any windows message.
-
-MyWndProc needs to grow a great deal soon.
-
-At this point the fact that something is printed; proves that the procedure is being `called back` 
-by windows.
-
-This was the output; a great success 
+If something is wrong it returns 0 and call GetLastError could be used to see why.
+Otherwise we need to keep a copy of the handle it returns
 
 ```FORTH
 register-class value class-atom  ok
 make-window value hwnd !!! ok
 ```
 
-This was a very limited success, as the window does not actually open yet..
-
-
+ 
  
 
 
