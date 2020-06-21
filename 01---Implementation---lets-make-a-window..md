@@ -122,12 +122,6 @@ The window will return a windows handle when it is created and that is held in h
 
 If something is wrong it returns 0 and call GetLastError could be used to see why.
 Otherwise we need to keep a copy of the handle it returns
-
-```FORTH
-register-class value class-atom  ok
-make-window value hwnd !!! ok
-```
-
  
  
 
