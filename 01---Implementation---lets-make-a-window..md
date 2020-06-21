@@ -1,11 +1,5 @@
 ### Implementation 
 
-I have waxed lyrical on the choice of computer language that being FORTH; WF32 to start.
-
-WF32 has no words for writing a game; not even a 2D one.
-
-We will need to make some things to get started.
-
 First we need a display surface; the fun now begins to create a window.
 
 ## Lets make a Window
