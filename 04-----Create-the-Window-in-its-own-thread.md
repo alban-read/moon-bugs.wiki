@@ -4,6 +4,10 @@ We want the console running and also a window for the game graphics.
 
 So put the window in its own thread; then start the thread.
 
+Forth has some work to do to set up a thread; allocate its stacks; set up user variables and so on.
+
+WF32 provides init-thread which I borrow for that; a straight Windows thread without it will crash.
+
 ```FORTH
 
 variable tid
@@ -41,7 +45,7 @@ variable thread-param
 
 ``` 
 
-So the theory goes; you can have as many windows message loops as you like; 
+So the theory goes; you can have as many windows message loops as you like, 
 if each loop has its own thread. 
 
 The message loop pulls messages for the windows on its thread; and the window procedure then handles them.
