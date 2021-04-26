@@ -6,9 +6,9 @@ This is where I outline my plan for the moon-bugs app.
 
 I plan to write a game of moon bugs to relax and unwind after work.
 
-For fun; writing this in [FORTH](https://github.com/alban-read/moon-bugs/wiki/Thoughts-on-FORTH)
+For fun; writing this in [FORTH](https://github.com/alban-read/moon-bugs/wiki/Thoughts-on-FORTH), Scheme, and Assembler.
 
-I want it to run on my PC; and on my RISCOS system, I am interested in seeing how much of the program and assets are portable.
+I want this to run on my PC; and on my RISCOS system, I am interested in seeing how much of the program and assets are portable.
 
 
 # Moon Bugs concept 
